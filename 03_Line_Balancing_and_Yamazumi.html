@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiki-IE Module 3: Line Balancing & Yamazumi - Shiki-IE Study Portal</title>
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #5b21b6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --accent: #f5f3ff;
+            --formula-bg: #fefce8;
+            --formula-border: #fef08a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header-title h1 { font-size: 1.3rem; font-weight: 700; }
+        .header-title p { font-size: 0.85rem; opacity: 0.9; }
+        .lang-controls {
+            display: flex;
+            background: rgba(255,255,255,0.18);
+            padding: 4px;
+            border-radius: 8px;
+            gap: 4px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: 0.2s;
+        }
+        .lang-btn.active {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 24px;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            gap: 10px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .container {
+            max-width: 1020px;
+            margin: 24px auto;
+            padding: 0 18px;
+        }
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            scroll-margin-top: 120px;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+        .badge {
+            background: var(--primary-dark);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        h2 { font-size: 1.2rem; color: var(--primary-dark); }
+        h3 { font-size: 1.02rem; color: #0f172a; margin: 14px 0 8px 0; }
+        ul, ol { padding-left: 22px; margin-bottom: 10px; }
+        li { margin-bottom: 6px; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .info-box {
+            background: var(--accent);
+            border-left: 4px solid var(--primary);
+            padding: 14px 16px;
+            border-radius: 8px;
+        }
+        .info-box strong {
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .formula-card {
+            background: var(--formula-bg);
+            border: 1px solid var(--formula-border);
+            border-left: 4px solid #eab308;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .formula-title { font-weight: 700; color: #854d0e; margin-bottom: 4px; }
+        .formula-math {
+            font-family: 'Consolas', monospace;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #fde047;
+            font-weight: 600;
+            margin: 6px 0;
+            overflow-x: auto;
+        }
+        .formula-ex { font-size: 0.88rem; color: #475569; }
+        .table-wrap { overflow-x: auto; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+        th { background-color: var(--primary-dark); color: white; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        body.mode-en .bn { display: none !important; }
+        body.mode-bn .en { display: none !important; }
+        body.mode-both .bn {
+            color: #0f4c81;
+            display: block;
+            margin-top: 2px;
+            font-size: 0.95em;
+        }
+        body.mode-both span.bn { display: inline; margin-left: 4px; }
+        @media print {
+            header, nav { position: static; }
+            .lang-controls { display: none; }
+            .section-card { break-inside: avoid; box-shadow: none; }
+        }
+    </style>
+</head>
+<body class="mode-both">
+<header>
+    <div class="header-title">
+        <h1>Shiki-IE Module 3: Line Balancing & Yamazumi</h1>
+        <p>Bottleneck Management, Pitch Time, Yamazumi Chart & Line Setup</p>
+    </div>
+    <div class="lang-controls">
+        <button class="lang-btn active" onclick="setLang('both', this)">Both (EN + বাং)</button>
+        <button class="lang-btn" onclick="setLang('en', this)">English Only</button>
+        <button class="lang-btn" onclick="setLang('bn', this)">শুধু বাংলা</button>
+    </div>
+</header>
+
+<nav>
+    <a href="#s1">1. Line Balancing & Bottleneck</a>
+    <a href="#s2">2. Yamazumi Chart</a>
+    <a href="#s3">3. How to Solve Bottlenecks</a>
+    <a href="#s4">4. Key Formulas</a>
+</nav>
+<div class="container">
+    <div class="section-card" id="s1">
+        <div class="section-header"><span class="badge">Topic 1</span><h2><span class="en">1. Line Balancing & Bottleneck Concept</span><span class="bn">১. লাইন ব্যালেন্সিং ও বটলনেক ধারণা</span></h2></div>
+        <div class="grid-2">
+            <div class="info-box">
+                <strong><span class="en">What is Line Balancing?</span><span class="bn">লাইন ব্যালেন্সিং কী?</span></strong>
+                <p class="en">Distributing workload equally among all operators so every workstation's cycle time is close to the Takt Time.</p>
+                <p class="bn">সব অপারেটরের মধ্যে কাজ সমানভাবে ভাগ করে দেওয়া যাতে প্রতিটি ওয়ার্কস্টেশনের সাইকেল টাইম ট্যাক্ট টাইমের কাছাকাছি থাকে।</p>
+            </div>
+            <div class="info-box" style="border-left-color:#dc2626; background:#fef2f2;">
+                <strong style="color:#991b1b;"><span class="en">What is a Bottleneck?</span><span class="bn">বটলনেক (Bottleneck) কী?</span></strong>
+                <p class="en">The slowest operation in the line whose cycle time is higher than Takt Time. It restricts the output of the entire line.</p>
+                <p class="bn">লাইনের সবচেয়ে ধীরগতির প্রসেস যার সাইকেল টাইম ট্যাক্ট টাইমের চেয়ে বেশি। এটি পুরো লাইনের উৎপাদন কমিয়ে দেয়।</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card" id="s2">
+        <div class="section-header"><span class="badge">Topic 2</span><h2><span class="en">2. Yamazumi Chart (ইয়ামাজুমি চার্ট)</span><span class="bn">২. ইয়ামাজুমি চার্ট কী এবং কেন ব্যবহার হয়?</span></h2></div>
+        <ul>
+            <li><b>Definition:</b> <span class="en">A stacked bar chart showing the cycle time of every operator/station compared against a horizontal <b>Takt Time line</b>.</span><span class="bn">একটি স্ট্যাকড বার চার্ট যেখানে প্রতিটি অপারেটরের কাজের সময়কে আনুভূমিক <b>Takt Time লাইনের</b> সাথে তুলনা করে দেখানো হয়।</span></li>
+            <li><b>Color Coding:</b> <span class="en"><b>Green</b> = Value-added work, <b>Yellow</b> = Non-value-added (handling/walking), <b>Red</b> = Waste / Above Takt Time.</span><span class="bn"><b>সবুজ</b> = মূল কাজ (Value-added), <b>হলুদ</b> = হ্যান্ডলিং/হাঁটা, <b>লাল</b> = অপচয় বা ট্যাক্ট টাইমের বেশি সময়।</span></li>
+            <li><b>Purpose:</b> <span class="en">Visually identify overloaded (bottleneck) and underloaded (idle) stations immediately.</span><span class="bn">চোখে দেখেই কোন স্টেশনে কাজ বেশি (Bottleneck) এবং কোন স্টেশনে কাজ কম তা দ্রুত বোঝা যায়।</span></li>
+        </ul>
+    </div>
+
+    <div class="section-card" id="s3">
+        <div class="section-header"><span class="badge">Action Plan</span><h2><span class="en">3. 6 Ways to Solve a Bottleneck Process</span><span class="bn">৩. বটলনেক সমাধানের ৬টি উপায়</span></h2></div>
+        <ol>
+            <li><b>Work Sharing (কাজ ভাগ করা):</b> <span class="en">Transfer minor elements (like thread trimming or marking) from the bottleneck operator to an underloaded neighbor.</span><span class="bn">বটলনেক অপারেটরের ছোট কাজ (যেমন: সুতা কাটা বা মার্কিং) পাশের কম কাজ থাকা অপারেটরকে দেওয়া।</span></li>
+            <li><b>Add Machine / Manpower:</b> <span class="en">Add a second machine or helper to the bottleneck operation.</span><span class="bn">বটলনেক প্রসেসে অতিরিক্ত মেশিন বা হেল্পার যোগ করা।</span></li>
+            <li><b>Use Attachments / Guides:</b> <span class="en">Use piping folders, edge guides, or templates to speed up sewing/gluing.</span><span class="bn">কাজ দ্রুত করতে পাইপিং ফোল্ডার, এজ গাইড বা টেমপ্লেট ব্যবহার করা।</span></li>
+            <li><b>Skill Replacement:</b> <span class="en">Assign a higher-efficiency operator (from Skill Matrix) to the bottleneck station.</span><span class="bn">Skill Matrix দেখে বেশি দক্ষ অপারেটরকে বটলনেক স্টেশনে বসানো।</span></li>
+            <li><b>Improve Method / Motion:</b> <span class="en">Eliminate unnecessary reaching or pre-position parts closer.</span><span class="bn">অপ্রয়োজনীয় নড়াচড়া কমিয়ে পার্টস হাতের আরও কাছে রাখা।</span></li>
+            <li><b>Overtime / Buffer:</b> <span class="en">Run the bottleneck station 30–60 mins extra to build a small buffer before the line starts.</span><span class="bn">লাইন শুরুর আগে বা পরে বটলনেক মেশিন ৩০–৬০ মিনিট অতিরিক্ত চালিয়ে বাফার তৈরি করা।</span></li>
+        </ol>
+    </div>
+
+    <div class="section-card" id="s4">
+        <div class="section-header"><span class="badge">Formulas</span><h2><span class="en">4. Line Balancing Formulas</span><span class="bn">৪. লাইন ব্যালেন্সিংয়ের গুরুত্বপূর্ণ সূত্র</span></h2></div>
+        <div class="formula-card">
+            <div class="formula-title">1. Balancing Efficiency % (ব্যালেন্সিং এফিশিয়েন্সি)</div>
+            <div class="formula-math">Balancing Efficiency % = [ Total Cycle Time ÷ (Bottleneck Cycle Time × Total Operators) ] × 100</div>
+            <div class="formula-ex"><b>Target:</b> Good line balancing efficiency is usually <b>85% or higher</b>.</div>
+        </div>
+        <div class="formula-card">
+            <div class="formula-title">2. Balancing Loss % (ব্যালেন্সিং লস)</div>
+            <div class="formula-math">Balancing Loss % = 100% − Balancing Efficiency %</div>
+            <div class="formula-ex"><b>Example:</b> If Balancing Efficiency = 85%, then Balancing Loss = <b>15%</b>.</div>
+        </div>
+        <div class="formula-card">
+            <div class="formula-title">3. Theoretical Manpower Required (তাত্ত্বিক জনবল)</div>
+            <div class="formula-math">Theoretical Manpower = Total Product Cycle Time (sec) ÷ Takt Time (sec)</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function setLang(mode, btn) {
+        document.body.className = 'mode-' + mode;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+</script>
+</body>
+</html>

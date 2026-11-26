@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiki-IE Module 1: Time Study & SMV - Shiki-IE Study Portal</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --accent: #f0f9ff;
+            --formula-bg: #fefce8;
+            --formula-border: #fef08a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header-title h1 { font-size: 1.3rem; font-weight: 700; }
+        .header-title p { font-size: 0.85rem; opacity: 0.9; }
+        .lang-controls {
+            display: flex;
+            background: rgba(255,255,255,0.18);
+            padding: 4px;
+            border-radius: 8px;
+            gap: 4px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: 0.2s;
+        }
+        .lang-btn.active {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 24px;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            gap: 10px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .container {
+            max-width: 1020px;
+            margin: 24px auto;
+            padding: 0 18px;
+        }
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            scroll-margin-top: 120px;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+        .badge {
+            background: var(--primary-dark);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        h2 { font-size: 1.2rem; color: var(--primary-dark); }
+        h3 { font-size: 1.02rem; color: #0f172a; margin: 14px 0 8px 0; }
+        ul, ol { padding-left: 22px; margin-bottom: 10px; }
+        li { margin-bottom: 6px; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .info-box {
+            background: var(--accent);
+            border-left: 4px solid var(--primary);
+            padding: 14px 16px;
+            border-radius: 8px;
+        }
+        .info-box strong {
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .formula-card {
+            background: var(--formula-bg);
+            border: 1px solid var(--formula-border);
+            border-left: 4px solid #eab308;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .formula-title { font-weight: 700; color: #854d0e; margin-bottom: 4px; }
+        .formula-math {
+            font-family: 'Consolas', monospace;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #fde047;
+            font-weight: 600;
+            margin: 6px 0;
+            overflow-x: auto;
+        }
+        .formula-ex { font-size: 0.88rem; color: #475569; }
+        .table-wrap { overflow-x: auto; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+        th { background-color: var(--primary-dark); color: white; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        body.mode-en .bn { display: none !important; }
+        body.mode-bn .en { display: none !important; }
+        body.mode-both .bn {
+            color: #0f4c81;
+            display: block;
+            margin-top: 2px;
+            font-size: 0.95em;
+        }
+        body.mode-both span.bn { display: inline; margin-left: 4px; }
+        @media print {
+            header, nav { position: static; }
+            .lang-controls { display: none; }
+            .section-card { break-inside: avoid; box-shadow: none; }
+        }
+    </style>
+</head>
+<body class="mode-both">
+<header>
+    <div class="header-title">
+        <h1>Shiki-IE Module 1: Time Study & SMV</h1>
+        <p>Cycle Time, Rating Factor, Allowances & SMV Calculation</p>
+    </div>
+    <div class="lang-controls">
+        <button class="lang-btn active" onclick="setLang('both', this)">Both (EN + বাং)</button>
+        <button class="lang-btn" onclick="setLang('en', this)">English Only</button>
+        <button class="lang-btn" onclick="setLang('bn', this)">শুধু বাংলা</button>
+    </div>
+</header>
+
+<nav>
+    <a href="#s1">1. Basics & Elements</a>
+    <a href="#s2">2. Rating & Allowances</a>
+    <a href="#s3">3. SMV & Bag Hour Formulas</a>
+    <a href="#s4">4. Time Study Steps</a>
+</nav>
+<div class="container">
+    <div class="section-card" id="s1">
+        <div class="section-header"><span class="badge">Topic 1</span><h2><span class="en">1. Time Study & Cycle Time Basics</span><span class="bn">১. টাইম স্টাডি ও সাইকেল টাইম</span></h2></div>
+        <div class="grid-2">
+            <div class="info-box">
+                <strong><span class="en">What is Time Study?</span><span class="bn">টাইম স্টাডি কী?</span></strong>
+                <p class="en">Measuring the time required by a qualified operator to complete a specific task at a standard pace using a stopwatch.</p>
+                <p class="bn">স্টপওয়াচ ব্যবহার করে একজন দক্ষ অপারেটরের স্বাভাবিক গতিতে একটি নির্দিষ্ট কাজ শেষ করতে কত সময় লাগে তা পরিমাপ করাই টাইম স্টাডি।</p>
+            </div>
+            <div class="info-box">
+                <strong><span class="en">Cycle Time vs Basic Time</span><span class="bn">সাইকেল টাইম বনাম বেসিক টাইম</span></strong>
+                <ul>
+                    <li><b>Observed Cycle Time:</b> <span class="en">Average stopwatch time of 5–10 cycles.</span><span class="bn">স্টপওয়াচে মাপা ৫–১০টি সাইকেলের গড় সময়।</span></li>
+                    <li><b>Basic Time:</b> <span class="en">Observed time adjusted with operator rating.</span><span class="bn">অপারেটরের রেটিং দিয়ে সমন্বয় করা প্রকৃত সময়।</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card" id="s2">
+        <div class="section-header"><span class="badge">Topic 2</span><h2><span class="en">2. Performance Rating & Allowances</span><span class="bn">২. পারফরম্যান্স রেটিং ও অ্যালাউন্স</span></h2></div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Term / বিষয়</th><th>Standard Value & Meaning / মান ও ব্যাখ্যা</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Performance Rating (রেটিং)</strong></td><td><span class="en">100% = Normal standard pace. Fast worker = 105%–115%, Slow worker = 80%–90%.</span><span class="bn">১০০% হলো স্বাভাবিক গতি। দ্রুত কাজ করলে ১০৫%–১১৫% এবং ধীর হলে ৮০%–৯০% ধরা হয়।</span></td></tr>
+                    <tr><td><strong>Personal & Fatigue Allowance</strong></td><td><span class="en">Usually 10%–12% (for water, washroom, physical tiredness).</span><span class="bn">সাধারণত ১০%–১২% (পানি পান, ওয়াশরুম ও শারীরিক ক্লান্তির জন্য)।</span></td></tr>
+                    <tr><td><strong>Machine / Bundle Allowance</strong></td><td><span class="en">3%–5% (for bobbin change, thread break, bundle untying/tying).</span><span class="bn">৩%–৫% (ববিন পরিবর্তন, সুতা ছেঁড়া ও বান্ডেল খোলা-বাঁধার জন্য)।</span></td></tr>
+                    <tr><td><strong>Total Standard Allowance</strong></td><td><span class="en">Normally <b>15% to 20%</b> in Leather Bag & Garments factories.</span><span class="bn">লেদার ব্যাগ ও গার্মেন্টস ফ্যাক্টরিতে সাধারণত মোট <b>১৫% থেকে ২০%</b> অ্যালাউন্স ধরা হয়।</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-card" id="s3">
+        <div class="section-header"><span class="badge">Formulas</span><h2><span class="en">3. SMV & Bag Hour Formulas</span><span class="bn">৩. SMV এবং ব্যাগ আওয়ার (Bag Hour) সূত্র</span></h2></div>
+        <div class="formula-card">
+            <div class="formula-title">1. Basic Time (বেসিক টাইম)</div>
+            <div class="formula-math">Basic Time = Observed Cycle Time × (Performance Rating % ÷ 100)</div>
+            <div class="formula-ex"><b>Example:</b> Observed = 40 sec, Rating = 110% → Basic Time = 40 × 1.10 = <b>44 sec</b>.</div>
+        </div>
+        <div class="formula-card">
+            <div class="formula-title">2. SMV / SAM (Standard Minute Value)</div>
+            <div class="formula-math">SMV = (Basic Time in Minutes) × (1 + Total Allowance %)</div>
+            <div class="formula-ex"><b>Example:</b> Basic Time = 0.75 min, Allowance = 15% → SMV = 0.75 × 1.15 = <b>0.86 min</b>.</div>
+        </div>
+        <div class="formula-card">
+            <div class="formula-title">3. Bag Hour (ব্যাগ আওয়ার — ১টি ব্যাগ তৈরির মোট স্ট্যান্ডার্ড ঘণ্টা)</div>
+            <div class="formula-math">Bag Hour = Total Product SMV ÷ 60</div>
+            <div class="formula-ex"><b>Example:</b> Total Bag SMV = 120 min → Bag Hour = 120 ÷ 60 = <b>2.00 Bag Hours</b>.</div>
+        </div>
+    </div>
+
+    <div class="section-card" id="s4">
+        <div class="section-header"><span class="badge">SOP</span><h2><span class="en">4. 6 Steps of Conducting Time Study</span><span class="bn">৪. টাইম স্টাডি করার ৬টি ধাপ</span></h2></div>
+        <ol>
+            <li><span class="en">Check machine condition, needle, thread & paper pattern first.</span><span class="bn">প্রথমে মেশিনের অবস্থা, সুই, সুতা ও পেপার প্যাটার্ন চেক করা।</span></li>
+            <li><span class="en">Break the operation into clear elements (Pick up → Sew/Glue → Dispose).</span><span class="bn">কাজটিকে ছোট ধাপে ভাগ করা (নেওয়া → সেলাই/গ্লু → রাখা)।</span></li>
+            <li><span class="en">Record 5 to 10 consecutive cycles using a stopwatch.</span><span class="bn">স্টপওয়াচ দিয়ে পরপর ৫ থেকে ১০টি সাইকেলের সময় রেকর্ড করা।</span></li>
+            <li><span class="en">Remove abnormal readings (outliers) and calculate average observed time.</span><span class="bn">অস্বাভাবিক রিডিং বাদ দিয়ে গড় সময় বের করা।</span></li>
+            <li><span class="en">Apply operator rating factor to get Basic Time.</span><span class="bn">অপারেটরের রেটিং গুণ করে Basic Time বের করা।</span></li>
+            <li><span class="en">Add standard allowances (15%–20%) to finalize SMV.</span><span class="bn">প্রয়োজনীয় অ্যালাউন্স যোগ করে চূড়ান্ত SMV নির্ধারণ করা।</span></li>
+        </ol>
+    </div>
+</div>
+
+<script>
+    function setLang(mode, btn) {
+        document.body.className = 'mode-' + mode;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+</script>
+</body>
+</html>

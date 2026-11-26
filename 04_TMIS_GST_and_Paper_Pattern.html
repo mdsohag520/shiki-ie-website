@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiki-IE Module 4: TMIS / GST & Paper Pattern - Shiki-IE Study Portal</title>
+    <style>
+        :root {
+            --primary: #d97706;
+            --primary-dark: #b45309;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --accent: #fffbeb;
+            --formula-bg: #fefce8;
+            --formula-border: #fef08a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header-title h1 { font-size: 1.3rem; font-weight: 700; }
+        .header-title p { font-size: 0.85rem; opacity: 0.9; }
+        .lang-controls {
+            display: flex;
+            background: rgba(255,255,255,0.18);
+            padding: 4px;
+            border-radius: 8px;
+            gap: 4px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: 0.2s;
+        }
+        .lang-btn.active {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 24px;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            gap: 10px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .container {
+            max-width: 1020px;
+            margin: 24px auto;
+            padding: 0 18px;
+        }
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            scroll-margin-top: 120px;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+        .badge {
+            background: var(--primary-dark);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        h2 { font-size: 1.2rem; color: var(--primary-dark); }
+        h3 { font-size: 1.02rem; color: #0f172a; margin: 14px 0 8px 0; }
+        ul, ol { padding-left: 22px; margin-bottom: 10px; }
+        li { margin-bottom: 6px; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .info-box {
+            background: var(--accent);
+            border-left: 4px solid var(--primary);
+            padding: 14px 16px;
+            border-radius: 8px;
+        }
+        .info-box strong {
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .formula-card {
+            background: var(--formula-bg);
+            border: 1px solid var(--formula-border);
+            border-left: 4px solid #eab308;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .formula-title { font-weight: 700; color: #854d0e; margin-bottom: 4px; }
+        .formula-math {
+            font-family: 'Consolas', monospace;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #fde047;
+            font-weight: 600;
+            margin: 6px 0;
+            overflow-x: auto;
+        }
+        .formula-ex { font-size: 0.88rem; color: #475569; }
+        .table-wrap { overflow-x: auto; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+        th { background-color: var(--primary-dark); color: white; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        body.mode-en .bn { display: none !important; }
+        body.mode-bn .en { display: none !important; }
+        body.mode-both .bn {
+            color: #0f4c81;
+            display: block;
+            margin-top: 2px;
+            font-size: 0.95em;
+        }
+        body.mode-both span.bn { display: inline; margin-left: 4px; }
+        @media print {
+            header, nav { position: static; }
+            .lang-controls { display: none; }
+            .section-card { break-inside: avoid; box-shadow: none; }
+        }
+    </style>
+</head>
+<body class="mode-both">
+<header>
+    <div class="header-title">
+        <h1>Shiki-IE Module 4: TMIS / GST & Paper Pattern</h1>
+        <p>Standard Data System, Operation Breakdown, Frequency & Pattern Check</p>
+    </div>
+    <div class="lang-controls">
+        <button class="lang-btn active" onclick="setLang('both', this)">Both (EN + বাং)</button>
+        <button class="lang-btn" onclick="setLang('en', this)">English Only</button>
+        <button class="lang-btn" onclick="setLang('bn', this)">শুধু বাংলা</button>
+    </div>
+</header>
+
+<nav>
+    <a href="#s1">1. What is TMIS / GST?</a>
+    <a href="#s2">2. 10 Steps in TMIS</a>
+    <a href="#s3">3. Paper Pattern & Frequency</a>
+    <a href="#s4">4. Operation Breakdown (OB)</a>
+</nav>
+<div class="container">
+    <div class="section-card" id="s1">
+        <div class="section-header"><span class="badge">Topic 1</span><h2><span class="en">1. What is TMIS / GST?</span><span class="bn">১. TMIS এবং GST কী?</span></h2></div>
+        <div class="grid-2">
+            <div class="info-box">
+                <strong><span class="en">GST (General Sewing Data / Standard Time)</span><span class="bn">GST কী?</span></strong>
+                <p class="en">A predetermined motion-time database system used to calculate accurate SMV based on stitch length, machine type, and hand motions without a stopwatch.</p>
+                <p class="bn">স্টপওয়াচ ছাড়াই সেলাইয়ের দৈর্ঘ্য, মেশিনের ধরন ও হাতের নড়াচড়ার কোড ব্যবহার করে নিখুঁত SMV বের করার সফটওয়্যার বা ডেটাবেস সিস্টেম।</p>
+            </div>
+            <div class="info-box">
+                <strong><span class="en">TMIS (Technical / Time Management Info System)</span><span class="bn">TMIS কী?</span></strong>
+                <p class="en">Factory IE system where style parts, operation sequences, machine lists, standard videos/pictures, and Bag Hours are created and stored.</p>
+                <p class="bn">ফ্যাক্টরির আইই সিস্টেম যেখানে স্টাইলের পার্টস, প্রসেস সিকোয়েন্স, মেশিন তালিকা, স্ট্যান্ডার্ড ছবি/ভিডিও এবং ব্যাগ আওয়ার সংরক্ষণ করা হয়।</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card" id="s2">
+        <div class="section-header"><span class="badge">PPT Standard</span><h2><span class="en">2. 10 Standard Tasks in TMIS / GST</span><span class="bn">২. TMIS / GST-তে আইই-এর ১০টি প্রধান কাজ</span></h2></div>
+        <ol>
+            <li><span class="en">Maintain <b>Video & Picture Standards</b> for every operation.</span><span class="bn">প্রতিটি অপারেশনের <b>ভিডিও ও ছবির স্ট্যান্ডার্ড</b> সংরক্ষণ করা।</span></li>
+            <li><span class="en">Know the exact <b>Working Procedure & Process Sequence</b>.</span><span class="bn">সঠিক কাজের পদ্ধতি ও প্রসেস সিকোয়েন্স জানা।</span></li>
+            <li><span class="en">Create processes with proper <b>Machine & Tools</b> standards.</span><span class="bn">সঠিক মেশিন ও টুলসসহ প্রসেস তৈরি করা।</span></li>
+            <li><span class="en">Identify and eliminate <b>Wasted Motion</b>.</span><span class="bn">অপ্রয়োজনীয় নড়াচড়া (Wasted motion) চিহ্নিত ও দূর করা।</span></li>
+            <li><span class="en">Create a <b>New Style</b> in the TMIS system.</span><span class="bn">TMIS সিস্টেমে নতুন স্টাইল তৈরি করা।</span></li>
+            <li><span class="en">Find out all required <b>Parts</b> to complete a style in TMIS.</span><span class="bn">একটি স্টাইল সম্পূর্ণ করতে প্রয়োজনীয় সব পার্টস বের করা।</span></li>
+            <li><span class="en">Understand the <b>Paper Pattern</b> thoroughly.</span><span class="bn">পেপার প্যাটার্ন ভালোভাবে বোঝা।</span></li>
+            <li><span class="en">Cross-check the <b>Style through Paper Pattern</b>.</span><span class="bn">পেপার প্যাটার্নের মাধ্যমে স্টাইল যাচাই করা।</span></li>
+            <li><span class="en">Perform <b>Frequency Check & Motion Analysis</b>.</span><span class="bn">ফ্রিকোয়েন্সি চেক এবং মোশন অ্যানালাইসিস করা।</span></li>
+            <li><span class="en">Complete and lock the new style in TMIS for production & ERP.</span><span class="bn">নতুন স্টাইলটি TMIS-এ সম্পূর্ণ করে প্রোডাকশন ও ERP-এর জন্য প্রদান করা।</span></li>
+        </ol>
+    </div>
+
+    <div class="section-card" id="s3">
+        <div class="section-header"><span class="badge">Topic 3</span><h2><span class="en">3. Paper Pattern Check & Frequency</span><span class="bn">৩. পেপার প্যাটার্ন ও ফ্রিকোয়েন্সি চেক</span></h2></div>
+        <ul>
+            <li><b>Why Check Paper Pattern?</b> <span class="en">To verify exact seam length (cm/inch), curve difficulty, reinforcement/interlining pieces, notch marks, and punch holes before setting SMV.</span><span class="bn">SMV নির্ধারণের আগে সেলাইয়ের দৈর্ঘ্য, কার্ভের জটিলতা, ইন্টারলাইনিং পার্টস, নচ মার্ক ও পাঞ্চ হোল নিশ্চিত করার জন্য।</span></li>
+            <li><b>Frequency Check (ফ্রিকোয়েন্সি):</b> <span class="en">How many times an operation occurs per 1 bag (e.g., 2 side panels = Frequency 2; 4 D-ring tabs = Frequency 4).</span><span class="bn">১টি ব্যাগে একটি কাজ কতবার করতে হয় তার সংখ্যা (যেমন: ২টি সাইড প্যানেল হলে ফ্রিকোয়েন্সি ২; ৪টি ডি-রিং ট্যাব হলে ফ্রিকোয়েন্সি ৪)।</span></li>
+        </ul>
+    </div>
+
+    <div class="section-card" id="s4">
+        <div class="section-header"><span class="badge">Topic 4</span><h2><span class="en">4. Operation Breakdown (OB) Structure</span><span class="bn">৪. অপারেশন ব্রেকডাউন (OB) কাঠামো</span></h2></div>
+        <p class="en">An Operation Breakdown is the master list of all operations in sequence containing: <b>Process No. → Process Name → Machine Type → SMV → Frequency → Total SMV → Target/Hr</b>.</p>
+        <p class="bn">অপারেশন ব্রেকডাউন হলো কাজের ধারাবাহিক তালিকা যেখানে থাকে: <b>প্রসেস নং → প্রসেসের নাম → মেশিনের ধরন → SMV → ফ্রিকোয়েন্সি → মোট SMV → ঘণ্টাপ্রতি টার্গেট</b>।</p>
+    </div>
+</div>
+
+<script>
+    function setLang(mode, btn) {
+        document.body.className = 'mode-' + mode;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+</script>
+</body>
+</html>

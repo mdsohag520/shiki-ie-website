@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiki-IE Complete Exam Study Portal (7 Modules) - Shiki-IE Study Portal</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --accent: #eff6ff;
+            --formula-bg: #fefce8;
+            --formula-border: #fef08a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header-title h1 { font-size: 1.3rem; font-weight: 700; }
+        .header-title p { font-size: 0.85rem; opacity: 0.9; }
+        .lang-controls {
+            display: flex;
+            background: rgba(255,255,255,0.18);
+            padding: 4px;
+            border-radius: 8px;
+            gap: 4px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: 0.2s;
+        }
+        .lang-btn.active {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 24px;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            gap: 10px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .container {
+            max-width: 1020px;
+            margin: 24px auto;
+            padding: 0 18px;
+        }
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            scroll-margin-top: 120px;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+        .badge {
+            background: var(--primary-dark);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        h2 { font-size: 1.2rem; color: var(--primary-dark); }
+        h3 { font-size: 1.02rem; color: #0f172a; margin: 14px 0 8px 0; }
+        ul, ol { padding-left: 22px; margin-bottom: 10px; }
+        li { margin-bottom: 6px; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .info-box {
+            background: var(--accent);
+            border-left: 4px solid var(--primary);
+            padding: 14px 16px;
+            border-radius: 8px;
+        }
+        .info-box strong {
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .formula-card {
+            background: var(--formula-bg);
+            border: 1px solid var(--formula-border);
+            border-left: 4px solid #eab308;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .formula-title { font-weight: 700; color: #854d0e; margin-bottom: 4px; }
+        .formula-math {
+            font-family: 'Consolas', monospace;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #fde047;
+            font-weight: 600;
+            margin: 6px 0;
+            overflow-x: auto;
+        }
+        .formula-ex { font-size: 0.88rem; color: #475569; }
+        .table-wrap { overflow-x: auto; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+        th { background-color: var(--primary-dark); color: white; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        body.mode-en .bn { display: none !important; }
+        body.mode-bn .en { display: none !important; }
+        body.mode-both .bn {
+            color: #0f4c81;
+            display: block;
+            margin-top: 2px;
+            font-size: 0.95em;
+        }
+        body.mode-both span.bn { display: inline; margin-left: 4px; }
+        @media print {
+            header, nav { position: static; }
+            .lang-controls { display: none; }
+            .section-card { break-inside: avoid; box-shadow: none; }
+        }
+    </style>
+</head>
+<body class="mode-both">
+<header>
+    <div class="header-title">
+        <h1>Shiki-IE Complete Exam Study Portal (7 Modules)</h1>
+        <p>Interactive Bilingual (English + বাংলা) Revision Hub for IE Exam</p>
+    </div>
+    <div class="lang-controls">
+        <button class="lang-btn active" onclick="setLang('both', this)">Both (EN + বাং)</button>
+        <button class="lang-btn" onclick="setLang('en', this)">English Only</button>
+        <button class="lang-btn" onclick="setLang('bn', this)">শুধু বাংলা</button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="section-card">
+        <div class="section-header"><span class="badge">Dashboard</span><h2><span class="en">Select a Module to Study (All 7 Websites)</span><span class="bn">পড়ার জন্য যেকোনো একটি মডিউল সিলেক্ট করো</span></h2></div>
+        <p class="en" style="margin-bottom:16px;">Click on any module card below to open its dedicated study website. Every page includes an instant <b>English / বাংলা / Both</b> switcher at the top right.</p>
+        <p class="bn" style="margin-bottom:16px;">নিচের যেকোনো কার্ডে ক্লিক করলে সেই টপিকের আলাদা ওয়েবসাইট ওপেন হবে। প্রতিটি পেজের উপরে ডানপাশে ভাষা পরিবর্তনের বাটন রয়েছে।</p>
+        
+        <div class="grid-2">
+            <a href="01_Time_Study_and_SMV.html" style="text-decoration:none; color:inherit;">
+                <div class="info-box" style="border-left-color:#0284c7; background:#f0f9ff;">
+                    <strong style="color:#0369a1;">Module 01: Time Study & SMV Calculation</strong>
+                    <span class="en">Observed time, rating factor, allowances, SMV & Bag Hour formulas.</span>
+                    <span class="bn">সাইকেল টাইম, রেটিং ফ্যাক্টর, অ্যালাউন্স, SMV ও ব্যাগ আওয়ার সূত্র।</span>
+                </div>
+            </a>
+            <a href="02_Motion_Study_and_7_Wastes.html" style="text-decoration:none; color:inherit;">
+                <div class="info-box" style="border-left-color:#059669; background:#ecfdf5;">
+                    <strong style="color:#047857;">Module 02: Motion Study, Method & 7 Wastes</strong>
+                    <span class="en">Motion economy principles, TIMWOOD 7 wastes & ergonomics.</span>
+                    <span class="bn">মোশন ইকোনমি নীতি, লিনের ৭টি অপচয় (TIMWOOD) ও আর্গোনোমিক্স।</span>
+                </div>
+            </a>
+            <a href="03_Line_Balancing_and_Yamazumi.html" style="text-decoration:none; color:inherit;">
+                <div class="info-box" style="border-left-color:#7c3aed; background:#f5f3ff;">
+                    <strong style="color:#5b21b6;">Module 03: Line Balancing & Yamazumi Chart</strong>
+                    <span class="en">Bottleneck detection, 6 ways to solve bottlenecks & balancing math.</span>
+                    <span class="bn">বটলনেক শনাক্তকরণ, সমাধানের ৬টি উপায় ও ইয়ামাজুমি চার্ট।</span>
+                </div>
+            </a>
+            <a href="04_TMIS_GST_and_Paper_Pattern.html" style="text-decoration:none; color:inherit;">
+                <div class="info-box" style="border-left-color:#d97706; background:#fffbeb;">
+                    <strong style="color:#b45309;">Module 04: TMIS / GST & Paper Pattern</strong>
+                    <span class="en">10 TMIS tasks, paper pattern verification, frequency & OB structure.</span>
+                    <span class="bn">TMIS-এর ১০টি কাজ, পেপার প্যাটার্ন যাচাই, ফ্রিকোয়েন্সি ও OB।</span>
+                </div>
+            </a>
+            <a href="05_IE_Data_Management_and_KPI.html" style="text-decoration:none; color:inherit;">
+                <div class="info-box" style="border-left-color:#db2777; background:#fdf2f8;">
+                    <strong style="color:#9d174d;">Module 05: IE Data Management, WIP & KPIs</strong>
+                    <span class="en">PMO output, Power BI, W/S allowance, WIP & efficiency formulas.</span>
+                    <span class="bn">PMO আউটপুট, Power BI, WIP হিসাব ও আইই বিভাগের ৬টি KPI।</span>
+                </div>
+            </a>
+            <a href="06_Skill_Matrix_Capacity_and_Changeover.html" style="text-decoration:none; color:inherit;">
+                <div class="info-box" style="border-left-color:#0d9488; background:#f0fdfa;">
+                    <strong style="color:#115e59;">Module 06: Skill Matrix, Capacity & Changeover</strong>
+                    <span class="en">Operator grading, capacity study, QCO, learning curve & bag flow.</span>
+                    <span class="bn">অপারেটর গ্রেডিং, ক্যাপাসিটি স্টাডি, QCO ও ব্যাগ তৈরির ধাপ।</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function setLang(mode, btn) {
+        document.body.className = 'mode-' + mode;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+</script>
+</body>
+</html>

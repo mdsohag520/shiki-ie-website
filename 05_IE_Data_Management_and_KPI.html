@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiki-IE Module 5: IE Data Management, WIP & KPIs - Shiki-IE Study Portal</title>
+    <style>
+        :root {
+            --primary: #db2777;
+            --primary-dark: #9d174d;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --accent: #fdf2f8;
+            --formula-bg: #fefce8;
+            --formula-border: #fef08a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header-title h1 { font-size: 1.3rem; font-weight: 700; }
+        .header-title p { font-size: 0.85rem; opacity: 0.9; }
+        .lang-controls {
+            display: flex;
+            background: rgba(255,255,255,0.18);
+            padding: 4px;
+            border-radius: 8px;
+            gap: 4px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: 0.2s;
+        }
+        .lang-btn.active {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 24px;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            gap: 10px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .container {
+            max-width: 1020px;
+            margin: 24px auto;
+            padding: 0 18px;
+        }
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            scroll-margin-top: 120px;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+        .badge {
+            background: var(--primary-dark);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        h2 { font-size: 1.2rem; color: var(--primary-dark); }
+        h3 { font-size: 1.02rem; color: #0f172a; margin: 14px 0 8px 0; }
+        ul, ol { padding-left: 22px; margin-bottom: 10px; }
+        li { margin-bottom: 6px; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .info-box {
+            background: var(--accent);
+            border-left: 4px solid var(--primary);
+            padding: 14px 16px;
+            border-radius: 8px;
+        }
+        .info-box strong {
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .formula-card {
+            background: var(--formula-bg);
+            border: 1px solid var(--formula-border);
+            border-left: 4px solid #eab308;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .formula-title { font-weight: 700; color: #854d0e; margin-bottom: 4px; }
+        .formula-math {
+            font-family: 'Consolas', monospace;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #fde047;
+            font-weight: 600;
+            margin: 6px 0;
+            overflow-x: auto;
+        }
+        .formula-ex { font-size: 0.88rem; color: #475569; }
+        .table-wrap { overflow-x: auto; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+        th { background-color: var(--primary-dark); color: white; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        body.mode-en .bn { display: none !important; }
+        body.mode-bn .en { display: none !important; }
+        body.mode-both .bn {
+            color: #0f4c81;
+            display: block;
+            margin-top: 2px;
+            font-size: 0.95em;
+        }
+        body.mode-both span.bn { display: inline; margin-left: 4px; }
+        @media print {
+            header, nav { position: static; }
+            .lang-controls { display: none; }
+            .section-card { break-inside: avoid; box-shadow: none; }
+        }
+    </style>
+</head>
+<body class="mode-both">
+<header>
+    <div class="header-title">
+        <h1>Shiki-IE Module 5: IE Data Management, WIP & KPIs</h1>
+        <p>Daily Output Tracking, Power BI, W/S Allowance, WIP & ERP Bag Hour</p>
+    </div>
+    <div class="lang-controls">
+        <button class="lang-btn active" onclick="setLang('both', this)">Both (EN + বাং)</button>
+        <button class="lang-btn" onclick="setLang('en', this)">English Only</button>
+        <button class="lang-btn" onclick="setLang('bn', this)">শুধু বাংলা</button>
+    </div>
+</header>
+
+<nav>
+    <a href="#s1">1. IE Data Duties</a>
+    <a href="#s2">2. WIP & W/S Allowance</a>
+    <a href="#s3">3. Production Formulas</a>
+    <a href="#s4">4. IE Key KPIs</a>
+</nav>
+<div class="container">
+    <div class="section-card" id="s1">
+        <div class="section-header"><span class="badge">PPT Standard</span><h2><span class="en">1. IE Data Management Core Duties</span><span class="bn">১. আইই ডেটা ম্যানেজমেন্টের ৫টি প্রধান কাজ</span></h2></div>
+        <ol>
+            <li><b>PMO-wise Daily Output Update:</b> <span class="en">Updating hourly/daily production output per PMO (Production Manufacturing Order) in Google Sheets accurately.</span><span class="bn">গুগল শিটে প্রতিটি PMO অনুযায়ী দৈনিক ও ঘণ্টাপ্রতি আউটপুট আপডেট করা।</span></li>
+            <li><b>W/S Allowance & WIP Calculation:</b> <span class="en">Calculating workstation allowance and tracking Work-In-Progress (WIP) inventory on the floor.</span><span class="bn">ওয়ার্কস্টেশন অ্যালাউন্স হিসাব করা এবং ফ্লোরে জমে থাকা WIP গণনা করা।</span></li>
+            <li><b>Power BI Data Check & Update:</b> <span class="en">Verifying dashboard metrics (Efficiency %, Output, Rejection) in Power BI for management review.</span><span class="bn">ম্যানেজমেন্ট রিপোর্টের জন্য Power BI ড্যাশবোর্ডের ডেটা চেক ও আপডেট করা।</span></li>
+            <li><b>Central Area Input Hour Segregation:</b> <span class="en">Separating working hours spent in central preparation areas (cutting, skiving, printing, embossing) vs assembly lines.</span><span class="bn">সেন্ট্রাল এরিয়া (কাটিং, স্কাইভিং, প্রিন্টিং) এবং অ্যাসেম্বলি লাইনের ইনপুট আওয়ার আলাদাভাবে হিসাব করা।</span></li>
+            <li><b>Full BH & Section-wise ERP/TMIS Bag Hour:</b> <span class="en">Providing total Bag Hour (BH) and section-wise BH (Preparation, Sewing, Assembly, Finishing) to ERP & TMIS.</span><span class="bn">ERP এবং TMIS সিস্টেমে সম্পূর্ণ ব্যাগ আওয়ার ও সেকশনভিত্তিক (প্রিপারেশন, সুইং, অ্যাসেম্বলি, ফিনিশিং) ব্যাগ আওয়ার প্রদান করা।</span></li>
+        </ol>
+    </div>
+
+    <div class="section-card" id="s2">
+        <div class="section-header"><span class="badge">Topic 2</span><h2><span class="en">2. WIP & Workstation Allowance</span><span class="bn">২. WIP এবং ওয়ার্কস্টেশন অ্যালাউন্স</span></h2></div>
+        <div class="grid-2">
+            <div class="info-box">
+                <strong><span class="en">What is WIP (Work-In-Progress)?</span><span class="bn">WIP কী?</span></strong>
+                <p class="en">Unfinished goods currently inside the production line (Input minus Output). High WIP hides defects and increases lead time.</p>
+                <p class="bn">প্রোডাকশন লাইনের ভেতরে থাকা অর্ধ-সমাপ্ত পণ্য (মোট ইনপুট − মোট আউটপুট)। অতিরিক্ত WIP থাকলে লিড টাইম বাড়ে ও ত্রুটি লুকিয়ে থাকে।</p>
+            </div>
+            <div class="info-box">
+                <strong><span class="en">W/S (Workstation) Allowance</span><span class="bn">ওয়ার্কস্টেশন অ্যালাউন্স কী?</span></strong>
+                <p class="en">Extra floor space or time buffer allocated around workstations for material handling, racks, trolleys, and smooth operator movement.</p>
+                <p class="bn">ম্যাটেরিয়াল হ্যান্ডলিং, র‍্যাক, ট্রলি এবং অপারেটরের সহজ চলাচলের জন্য ওয়ার্কস্টেশনের চারপাশে রাখা অতিরিক্ত জায়গা বা সময়ের হিসাব।</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card" id="s3">
+        <div class="section-header"><span class="badge">Formulas</span><h2><span class="en">3. Essential Production & IE Formulas</span><span class="bn">৩. প্রোডাকশন ও আইই-এর প্রয়োজনীয় সূত্র</span></h2></div>
+        <div class="formula-card">
+            <div class="formula-title">1. Produced Hours / Earned Hours (অর্জিত ঘণ্টা)</div>
+            <div class="formula-math">Earned Hours = Total Output (pcs) × Bag Hour</div>
+        </div>
+        <div class="formula-card">
+            <div class="formula-title">2. Available Hours / Input Hours (ব্যবহৃত মোট ঘণ্টা)</div>
+            <div class="formula-math">Input Hours = (Manpower × Regular Hours) + Overtime Hours − Non-Productive (Loss) Hours</div>
+        </div>
+        <div class="formula-card">
+            <div class="formula-title">3. Overall Line Efficiency % (লাইন এফিশিয়েন্সি)</div>
+            <div class="formula-math">Efficiency % = (Earned Hours ÷ Input Hours) × 100</div>
+            <div class="formula-ex"><b>Example:</b> Output = 250 pcs, Bag Hour = 1.8 → Earned = 450 hrs. Input = 500 hrs → Efficiency = (450÷500)×100 = <b>90%</b>.</div>
+        </div>
+        <div class="formula-card">
+            <div class="formula-title">4. Line WIP & Throughput Time (লাইনের WIP ও লিড টাইম)</div>
+            <div class="formula-math">
+                • Current WIP (pcs) = Cumulative Line Input − Cumulative Line Output<br>
+                • Throughput Time (hrs) = Current WIP (pcs) ÷ Hourly Output (pcs/hr)
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card" id="s4">
+        <div class="section-header"><span class="badge">KPIs</span><h2><span class="en">4. Top 6 IE Department KPIs</span><span class="bn">৪. আইই (IE) বিভাগের ৬টি প্রধান KPI</span></h2></div>
+        <ul>
+            <li><b>Line Efficiency %:</b> <span class="en">Actual output hours vs input hours.</span><span class="bn">ইনপুট আওয়ারের তুলনায় প্রকৃত আউটপুট আওয়ারের হার।</span></li>
+            <li><b>Line Balancing Efficiency %:</b> <span class="en">How evenly work is distributed across stations.</span><span class="bn">স্টেশনগুলোর মধ্যে কাজ কতটা সমানভাবে ভাগ হয়েছে।</span></li>
+            <li><b>Machine Utilization %:</b> <span class="en">Percentage of available time machines are actively running.</span><span class="bn">মেশিনগুলো কত শতাংশ সময় সচল ছিল।</span></li>
+            <li><b>WIP Control:</b> <span class="en">Keeping line WIP within standard limits (e.g., max 1–2 hours of output).</span><span class="bn">লাইনের WIP নির্দিষ্ট সীমার মধ্যে রাখা।</span></li>
+            <li><b>Layout Accuracy & Setup Time:</b> <span class="en">Matching actual floor setup to CAD layout on time during style changeover.</span><span class="bn">স্টাইল পরিবর্তনের সময় নির্দিষ্ট সময়ে ড্রয়িং অনুযায়ী লেআউট সেটআপ করা।</span></li>
+            <li><b>SMV / Bag Hour Accuracy:</b> <span class="en">Accuracy of estimated Bag Hour vs actual production performance.</span><span class="bn">নির্ধারিত ব্যাগ আওয়ারের সাথে প্রকৃত উৎপাদনের সামঞ্জস্য।</span></li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function setLang(mode, btn) {
+        document.body.className = 'mode-' + mode;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+</script>
+</body>
+</html>

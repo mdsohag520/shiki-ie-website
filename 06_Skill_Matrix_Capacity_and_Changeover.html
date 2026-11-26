@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiki-IE Module 6: Skill Matrix, Capacity & Changeover - Shiki-IE Study Portal</title>
+    <style>
+        :root {
+            --primary: #0d9488;
+            --primary-dark: #115e59;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --accent: #f0fdfa;
+            --formula-bg: #fefce8;
+            --formula-border: #fef08a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header-title h1 { font-size: 1.3rem; font-weight: 700; }
+        .header-title p { font-size: 0.85rem; opacity: 0.9; }
+        .lang-controls {
+            display: flex;
+            background: rgba(255,255,255,0.18);
+            padding: 4px;
+            border-radius: 8px;
+            gap: 4px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: 0.2s;
+        }
+        .lang-btn.active {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 24px;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            gap: 10px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .container {
+            max-width: 1020px;
+            margin: 24px auto;
+            padding: 0 18px;
+        }
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            scroll-margin-top: 120px;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+        .badge {
+            background: var(--primary-dark);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        h2 { font-size: 1.2rem; color: var(--primary-dark); }
+        h3 { font-size: 1.02rem; color: #0f172a; margin: 14px 0 8px 0; }
+        ul, ol { padding-left: 22px; margin-bottom: 10px; }
+        li { margin-bottom: 6px; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .info-box {
+            background: var(--accent);
+            border-left: 4px solid var(--primary);
+            padding: 14px 16px;
+            border-radius: 8px;
+        }
+        .info-box strong {
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .formula-card {
+            background: var(--formula-bg);
+            border: 1px solid var(--formula-border);
+            border-left: 4px solid #eab308;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .formula-title { font-weight: 700; color: #854d0e; margin-bottom: 4px; }
+        .formula-math {
+            font-family: 'Consolas', monospace;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #fde047;
+            font-weight: 600;
+            margin: 6px 0;
+            overflow-x: auto;
+        }
+        .formula-ex { font-size: 0.88rem; color: #475569; }
+        .table-wrap { overflow-x: auto; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+        th { background-color: var(--primary-dark); color: white; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        body.mode-en .bn { display: none !important; }
+        body.mode-bn .en { display: none !important; }
+        body.mode-both .bn {
+            color: #0f4c81;
+            display: block;
+            margin-top: 2px;
+            font-size: 0.95em;
+        }
+        body.mode-both span.bn { display: inline; margin-left: 4px; }
+        @media print {
+            header, nav { position: static; }
+            .lang-controls { display: none; }
+            .section-card { break-inside: avoid; box-shadow: none; }
+        }
+    </style>
+</head>
+<body class="mode-both">
+<header>
+    <div class="header-title">
+        <h1>Shiki-IE Module 6: Skill Matrix, Capacity & Changeover</h1>
+        <p>Operator Grading, Capacity Study, QCO (SMED) & Leather Bag Process Flow</p>
+    </div>
+    <div class="lang-controls">
+        <button class="lang-btn active" onclick="setLang('both', this)">Both (EN + বাং)</button>
+        <button class="lang-btn" onclick="setLang('en', this)">English Only</button>
+        <button class="lang-btn" onclick="setLang('bn', this)">শুধু বাংলা</button>
+    </div>
+</header>
+
+<nav>
+    <a href="#s1">1. Operator Skill Matrix</a>
+    <a href="#s2">2. Capacity Study</a>
+    <a href="#s3">3. Quick Changeover (QCO)</a>
+    <a href="#s4">4. Leather Bag Process Flow</a>
+</nav>
+<div class="container">
+    <div class="section-card" id="s1">
+        <div class="section-header"><span class="badge">Topic 1</span><h2><span class="en">1. Employee Skill Matrix (দক্ষতা ম্যাট্রিক্স)</span><span class="bn">১. এমপ্লয়ি স্কিল ম্যাট্রিক্স কী ও কেন দরকার?</span></h2></div>
+        <p class="en">A visual chart tracking each operator's skill level (efficiency % and quality) across different machines and operations (e.g., High Post, DY, Skiving, Gluing, Folding).</p>
+        <p class="bn">কোন অপারেটর কোন মেশিন ও অপারেশনে (যেমন: হাই পোস্ট, ডি ওয়াই, স্কাইভিং, গ্লুইং, ফোল্ডিং) কতটুকু দক্ষ তার চার্ট বা রেকর্ড।</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Grade / গ্রেড</th><th>Efficiency %</th><th>Skill Level & Assignment / দক্ষতা ও কাজ বণ্টন</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Grade A+ / A</strong></td><td>85% – 100%+</td><td><span class="en">Multi-skilled, handles critical/bottleneck operations (High-post, CNC, final assembly).</span><span class="bn">মাল্টি-স্কিলড; জটিল ও বটলনেক কাজে (হাই-পোস্ট, ফাইনাল অ্যাসেম্বলি) নিয়োজিত হন।</span></td></tr>
+                    <tr><td><strong>Grade B</strong></td><td>70% – 84%</td><td><span class="en">Skilled in 2–3 standard operations; good for regular sewing & sub-assembly.</span><span class="bn">২–৩টি কাজে দক্ষ; সাধারণ সেলাই ও সাব-অ্যাসেম্বলির জন্য উপযুক্ত।</span></td></tr>
+                    <tr><td><strong>Grade C</strong></td><td>50% – 69%</td><td><span class="en">Semi-skilled / learner; assigned to simple straight sewing, gluing, or helper tasks.</span><span class="bn">নতুন বা আধা-দক্ষ; সহজ সেলাই, গ্লু লাগানো বা হেল্পারের কাজে দেওয়া হয়।</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-card" id="s2">
+        <div class="section-header"><span class="badge">Topic 2</span><h2><span class="en">2. Capacity Study (ক্যাপাসিটি স্টাডি)</span><span class="bn">২. ক্যাপাসিটি স্টাডি কী?</span></h2></div>
+        <ul>
+            <li><b>Definition:</b> <span class="en">Measuring the actual hourly output potential of each operator and machine on the floor to verify if they can meet the line target.</span><span class="bn">লাইনের দৈনিক টার্গেট পূরণ সম্ভব কি না তা যাচাই করতে প্রতিটি অপারেটর ও মেশিনের ঘণ্টাপ্রতি প্রকৃত উৎপাদন ক্ষমতা পরিমাপ করা।</span></li>
+            <li><b>Formula:</b> <code>Hourly Capacity (pcs/hr) = 3600 ÷ Operator Cycle Time (sec)</code></li>
+            <li><b>When Done:</b> <span class="en">During new style feeding (Day 1–3) to spot slow operators and adjust line balancing.</span><span class="bn">নতুন স্টাইল লাইনে ওঠার প্রথম ১–৩ দিনের মধ্যে করা হয় যাতে ধীরগতির অপারেটর চিহ্নিত করে ব্যালেন্স ঠিক করা যায়।</span></li>
+        </ul>
+    </div>
+
+    <div class="section-card" id="s3">
+        <div class="section-header"><span class="badge">Lean QCO</span><h2><span class="en">3. Quick Changeover (QCO / SMED)</span><span class="bn">৩. কুইক চেঞ্জওভার (QCO) ও লার্নিং কার্ভ</span></h2></div>
+        <div class="grid-2">
+            <div class="info-box">
+                <strong><span class="en">What is Quick Changeover?</span><span class="bn">কুইক চেঞ্জওভার কী?</span></strong>
+                <p class="en">Reducing the time between the last good piece of Style A and the first good piece of Style B by preparing machines, threads, folders, and layout in advance.</p>
+                <p class="bn">আগের স্টাইলের শেষ পণ্য থেকে নতুন স্টাইলের প্রথম ভালো পণ্য তৈরি হওয়ার মধ্যবর্তী সময় কমানো। এজন্য আগে থেকেই মেশিন, সুতা, গাইড ও লেআউট প্রস্তুত রাখা হয়।</p>
+            </div>
+            <div class="info-box">
+                <strong><span class="en">Learning Curve (লার্নিং কার্ভ)</span><span class="bn">লার্নিং কার্ভ কী?</span></strong>
+                <p class="en">Operators start at lower efficiency (e.g., 40%–50%) on Day 1 of a new bag style and gradually reach 80%–90% by Day 4–5 as they practice.</p>
+                <p class="bn">নতুন স্টাইলের ১ম দিনে অপারেটরদের দক্ষতা কম (৪০%–৫০%) থাকে এবং হাত চালু হওয়ার সাথে সাথে ৪–৫ দিনের মধ্যে তা ৮০%–৯০%-এ পৌঁছায়।</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card" id="s4">
+        <div class="section-header"><span class="badge">Bag Flow</span><h2><span class="en">4. Standard Leather Bag Production Flow</span><span class="bn">৪. লেদার ব্যাগ উৎপাদনের ধারাবাহিক ধাপ</span></h2></div>
+        <ol>
+            <li><b>Cutting (কাটিং):</b> <span class="en">Die cutting / clicker press cutting of leather, lining & reinforcement.</span><span class="bn">ডাই কাটিং মেশিনে চামড়া, লাইনিং ও রিইনফোর্সমেন্ট কাটা।</span></li>
+            <li><b>Preparation (প্রিপারেশন):</b> <span class="en">Skiving (thinning edges), splitting, embossing, punching & edge painting.</span><span class="bn">স্কাইভিং (ধার পাতলা করা), এমবসিং, পাঞ্চিং ও এজ পেইন্টিং।</span></li>
+            <li><b>Sub-Assembly (সাব-অ্যাসেম্বলি):</b> <span class="en">Making handles, straps, pockets, gussets, and zipper panels separately.</span><span class="bn">হ্যান্ডেল, স্ট্র্যাপ, পকেট, গাসেট ও জিপার প্যানেল আলাদাভাবে তৈরি করা।</span></li>
+            <li><b>Main Assembly (মেইন অ্যাসেম্বলি):</b> <span class="en">Joining front, back, gusset, and lining using High-Post / Cylinder Bed machines.</span><span class="bn">হাই-পোস্ট বা সিলিন্ডার বেড মেশিনে ফ্রন্ট, ব্যাক, গাসেট ও লাইনিং জোড়া লাগানো।</span></li>
+            <li><b>Finishing & Packing:</b> <span class="en">Thread burning, hammering, glue cleaning, hardware check, QC & packing.</span><span class="bn">সুতা পোড়ানো, হ্যামারিং, আঠা পরিষ্কার, হার্ডওয়্যার চেক, কোয়ালিটি চেক ও প্যাকিং।</span></li>
+        </ol>
+    </div>
+</div>
+
+<script>
+    function setLang(mode, btn) {
+        document.body.className = 'mode-' + mode;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+</script>
+</body>
+</html>

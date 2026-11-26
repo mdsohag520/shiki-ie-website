@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiki-IE Module 2: Motion Study, Method & 7 Wastes - Shiki-IE Study Portal</title>
+    <style>
+        :root {
+            --primary: #059669;
+            --primary-dark: #047857;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --accent: #ecfdf5;
+            --formula-bg: #fefce8;
+            --formula-border: #fef08a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header-title h1 { font-size: 1.3rem; font-weight: 700; }
+        .header-title p { font-size: 0.85rem; opacity: 0.9; }
+        .lang-controls {
+            display: flex;
+            background: rgba(255,255,255,0.18);
+            padding: 4px;
+            border-radius: 8px;
+            gap: 4px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: 0.2s;
+        }
+        .lang-btn.active {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 24px;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            gap: 10px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .container {
+            max-width: 1020px;
+            margin: 24px auto;
+            padding: 0 18px;
+        }
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            scroll-margin-top: 120px;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+        .badge {
+            background: var(--primary-dark);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        h2 { font-size: 1.2rem; color: var(--primary-dark); }
+        h3 { font-size: 1.02rem; color: #0f172a; margin: 14px 0 8px 0; }
+        ul, ol { padding-left: 22px; margin-bottom: 10px; }
+        li { margin-bottom: 6px; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .info-box {
+            background: var(--accent);
+            border-left: 4px solid var(--primary);
+            padding: 14px 16px;
+            border-radius: 8px;
+        }
+        .info-box strong {
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .formula-card {
+            background: var(--formula-bg);
+            border: 1px solid var(--formula-border);
+            border-left: 4px solid #eab308;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .formula-title { font-weight: 700; color: #854d0e; margin-bottom: 4px; }
+        .formula-math {
+            font-family: 'Consolas', monospace;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #fde047;
+            font-weight: 600;
+            margin: 6px 0;
+            overflow-x: auto;
+        }
+        .formula-ex { font-size: 0.88rem; color: #475569; }
+        .table-wrap { overflow-x: auto; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+        th { background-color: var(--primary-dark); color: white; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        body.mode-en .bn { display: none !important; }
+        body.mode-bn .en { display: none !important; }
+        body.mode-both .bn {
+            color: #0f4c81;
+            display: block;
+            margin-top: 2px;
+            font-size: 0.95em;
+        }
+        body.mode-both span.bn { display: inline; margin-left: 4px; }
+        @media print {
+            header, nav { position: static; }
+            .lang-controls { display: none; }
+            .section-card { break-inside: avoid; box-shadow: none; }
+        }
+    </style>
+</head>
+<body class="mode-both">
+<header>
+    <div class="header-title">
+        <h1>Shiki-IE Module 2: Motion Study, Method & 7 Wastes</h1>
+        <p>Lean Manufacturing, TIMWOOD, Ergonomics & Motion Economy</p>
+    </div>
+    <div class="lang-controls">
+        <button class="lang-btn active" onclick="setLang('both', this)">Both (EN + বাং)</button>
+        <button class="lang-btn" onclick="setLang('en', this)">English Only</button>
+        <button class="lang-btn" onclick="setLang('bn', this)">শুধু বাংলা</button>
+    </div>
+</header>
+
+<nav>
+    <a href="#s1">1. Method vs Motion Study</a>
+    <a href="#s2">2. Motion Economy Rules</a>
+    <a href="#s3">3. 7 Wastes (TIMWOOD)</a>
+    <a href="#s4">4. Ergonomics</a>
+</nav>
+<div class="container">
+    <div class="section-card" id="s1">
+        <div class="section-header"><span class="badge">Topic 1</span><h2><span class="en">1. Method Study vs Motion Study</span><span class="bn">১. মেথড স্টাডি বনাম মোশন স্টাডি</span></h2></div>
+        <div class="grid-2">
+            <div class="info-box">
+                <strong><span class="en">Method Study (কাজের সঠিক পদ্ধতি)</span><span class="bn">মেথড স্টাডি কী?</span></strong>
+                <p class="en">Analyzing how a job is done to find an easier, faster, and safer way (e.g., using a folder/guide instead of manual folding).</p>
+                <p class="bn">কাজটি কীভাবে করা হচ্ছে তা বিশ্লেষণ করে আরও সহজ, দ্রুত ও নিরাপদ পদ্ধতি বের করা (যেমন: হাতে ভাঁজ না করে ফোল্ডার বা গাইড ব্যবহার করা)।</p>
+            </div>
+            <div class="info-box">
+                <strong><span class="en">Motion Study (হাত-পায়ের নড়াচড়া বিশ্লেষণ)</span><span class="bn">মোশন স্টাডি কী?</span></strong>
+                <p class="en">Studying operator hand, eye, and body movements to eliminate wasted motions like excessive reaching, searching, or double-handling.</p>
+                <p class="bn">অপারেটরের হাত, চোখ ও শরীরের নড়াচড়া পর্যবেক্ষণ করে অপ্রয়োজনীয় নড়াচড়া (যেমন: দূরে হাত বাড়ানো, খোঁজা বা দুবার ধরা) বাদ দেওয়া।</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card" id="s2">
+        <div class="section-header"><span class="badge">Topic 2</span><h2><span class="en">2. Principles of Motion Economy</span><span class="bn">২. মোশন ইকোনমির মূল নীতিমালা</span></h2></div>
+        <ul>
+            <li><b>Both Hands Together:</b> <span class="en">Both hands should start and finish movements simultaneously in opposite directions.</span><span class="bn">দুই হাত একসাথে কাজ শুরু ও শেষ করবে এবং অলস বসে থাকবে না।</span></li>
+            <li><b>Minimum Body Movement:</b> <span class="en">Use finger/wrist motion instead of full arm or shoulder stretching.</span><span class="bn">পুরো হাত বা কাঁধ না বাঁকিয়ে আঙুল ও কব্জির মাধ্যমে কাজ করা।</span></li>
+            <li><b>Fixed Material Location:</b> <span class="en">Keep glue brush, scissors, and parts in a fixed spot within easy reach (Normal Working Area).</span><span class="bn">গ্লু ব্রাশ, কাঁচি ও পার্টস সবসময় হাতের নাগালের নির্দিষ্ট জায়গায় রাখা।</span></li>
+            <li><b>Gravity Feed & Drop Delivery:</b> <span class="en">Use sloped trays so parts slide down naturally and drop finished pieces into a basket without reaching.</span><span class="bn">ঢালু ট্রে ব্যবহার করা যাতে পার্টস আপনা-আপনি হাতের কাছে আসে এবং কাজ শেষে ঝুড়িতে ফেলা সহজ হয়।</span></li>
+        </ul>
+    </div>
+
+    <div class="section-card" id="s3">
+        <div class="section-header"><span class="badge">Lean Core</span><h2><span class="en">3. 7 Wastes of Lean (TIMWOOD)</span><span class="bn">৩. লিন ম্যানুফ্যাকচারিংয়ের ৭টি অপচয় (TIMWOOD)</span></h2></div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Waste / অপচয়</th><th>Factory Example (Leather Bag) / কারখানার উদাহরণ</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>1. Transport (পরিবহন)</strong></td><td><span class="en">Carrying cut panels far from cutting to sewing floor unnecessarily.</span><span class="bn">কাটিং সেকশন থেকে সুইং ফ্লোরে অপ্রয়োজনীয় দূরত্বে মাল বহন করা।</span></td></tr>
+                    <tr><td><strong>2. Inventory / WIP (জমা মাল)</strong></td><td><span class="en">Excess cut parts or semi-stitched bags piling up between machines.</span><span class="bn">মেশিনের পাশে অতিরিক্ত কাটা পার্টস বা অর্ধ-তৈরি ব্যাগ জমিয়ে রাখা।</span></td></tr>
+                    <tr><td><strong>3. Motion (অপ্রয়োজনীয় নড়াচড়া)</strong></td><td><span class="en">Operator bending down or turning around repeatedly to pick up parts.</span><span class="bn">পার্টস নেওয়ার জন্য অপারেটরের বারবার নিচু হওয়া বা পেছনে ঘোরা।</span></td></tr>
+                    <tr><td><strong>4. Waiting (অপেক্ষা)</strong></td><td><span class="en">Operator sitting idle waiting for glue to dry, machine repair, or feeding.</span><span class="bn">আঠা শুকানো, মেশিন মেরামত বা ফিডিংয়ের আশায় অপারেটরের বসে থাকা।</span></td></tr>
+                    <tr><td><strong>5. Over-production (অতিরিক্ত উৎপাদন)</strong></td><td><span class="en">Producing more handles or pockets than the line daily target needs.</span><span class="bn">লাইনের দৈনিক চাহিদার চেয়ে বেশি হ্যান্ডেল বা পকেট তৈরি করে রাখা।</span></td></tr>
+                    <tr><td><strong>6. Over-processing (অতিরিক্ত প্রক্রিয়াকরণ)</strong></td><td><span class="en">Applying glue twice or hammering more than required by SOP.</span><span class="bn">SOP-এর চেয়ে বেশিবার আঠা লাগানো বা অতিরিক্ত হ্যামারিং করা।</span></td></tr>
+                    <tr><td><strong>7. Defects / Rework (ত্রুটি ও রিওয়ার্ক)</strong></td><td><span class="en">Crooked stitching, glue stains, or damaged leather requiring repair/reject.</span><span class="bn">বাঁকা সেলাই, আঠার দাগ বা চামড়া নষ্ট হয়ে রিওয়ার্ক বা রিজেক্ট হওয়া।</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-card" id="s4">
+        <div class="section-header"><span class="badge">Ergonomics</span><h2><span class="en">4. Workplace Ergonomics</span><span class="bn">৪. কর্মক্ষেত্রের আর্গোনোমিক্স (Ergonomics)</span></h2></div>
+        <p class="en">Designing the workstation to fit the worker—proper chair height, foot pedal angle, anti-fatigue mat for standing jobs (gluing/table), and sufficient lighting to prevent back pain and boost efficiency.</p>
+        <p class="bn">কর্মীর শরীরের উপযোগী করে ওয়ার্কস্টেশন সাজানো—সঠিক চেয়ারের উচ্চতা, ফুট প্যাডেলের অ্যাঙ্গেল, দাঁড়িয়ে কাজের ক্ষেত্রে অ্যান্টি-ফ্যাটিগ ম্যাট এবং পর্যাপ্ত আলোর ব্যবস্থা করা যাতে কোমর ব্যথা না হয় ও উৎপাদন বাড়ে।</p>
+    </div>
+</div>
+
+<script>
+    function setLang(mode, btn) {
+        document.body.className = 'mode-' + mode;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+</script>
+</body>
+</html>
