@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IE Layout Training - Exam Revision Notes (English / বাংলা)</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #eff6ff;
+            --formula-bg: #fefce8;
+            --formula-border: #fef08a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* Navbar */
+        header {
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: white;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-title h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .header-title p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Language Switcher */
+        .lang-controls {
+            display: flex;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px;
+            border-radius: 8px;
+            gap: 4px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Navigation Pills */
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 24px;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            gap: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1050px;
+            margin: 24px auto;
+            padding: 0 18px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border);
+            scroll-margin-top: 125px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            color: #0f172a;
+            margin: 14px 0 8px 0;
+        }
+
+        ul, ol {
+            padding-left: 22px;
+            margin-bottom: 12px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* Grid Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .info-box {
+            background: var(--accent);
+            border-left: 4px solid var(--primary-light);
+            padding: 14px 16px;
+            border-radius: 8px;
+        }
+
+        .info-box strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Formula Cards */
+        .formula-card {
+            background: var(--formula-bg);
+            border: 1px solid var(--formula-border);
+            border-left: 4px solid #eab308;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .formula-title {
+            font-weight: 700;
+            color: #854d0e;
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+
+        .formula-math {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #fde047;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 6px 0;
+            font-size: 0.95rem;
+            overflow-x: auto;
+        }
+
+        .formula-ex {
+            font-size: 0.88rem;
+            color: #475569;
+        }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Machine Tags */
+        .mc-tag {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #0f172a;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            margin-right: 4px;
+        }
+
+        /* Language Visibility Logic */
+        body.mode-en .bn { display: none !important; }
+        body.mode-bn .en { display: none !important; }
+        
+        /* When Both mode is active, style Bangla slightly distinct for easy reading */
+        body.mode-both .bn {
+            color: #0f4c81;
+            display: block;
+            margin-top: 2px;
+            font-size: 0.95em;
+        }
+        body.mode-both span.bn {
+            display: inline;
+            margin-left: 4px;
+        }
+
+        @media print {
+            header, nav { position: static; }
+            .lang-controls { display: none; }
+            .section-card { break-inside: avoid; box-shadow: none; }
+        }
+    </style>
+</head>
+<body class="mode-both">
+
+<header>
+    <div class="header-title">
+        <h1>IE Machine Layout & Line Balancing Notes</h1>
+        <p>Leather Bag Manufacturing • Short Exam Guide (As Per PPT)</p>
+    </div>
+    <div class="lang-controls">
+        <button class="lang-btn active" onclick="setLang('both', this)">Both (EN + বাং)</button>
+        <button class="lang-btn" onclick="setLang('en', this)">English Only</button>
+        <button class="lang-btn" onclick="setLang('bn', this)">শুধু বাংলা</button>
+    </div>
+</header>
+
+<nav>
+    <a href="#sec1">1. Basics & Data</a>
+    <a href="#sec2">2. Layout Types</a>
+    <a href="#sec3">3. UPS & 8 Steps</a>
+    <a href="#sec4">4. Combination Rules</a>
+    <a href="#sec5">5. All Formulas</a>
+    <a href="#sec6">6. Checklist & KPI</a>
+    <a href="#sec7">7. Machine List</a>
+    <a href="#sec8">8. IE Core Duties</a>
+</nav>
+
+<div class="container">
+
+    <!-- SECTION 1 -->
+    <div class="section-card" id="sec1">
+        <div class="section-header">
+            <span class="badge">Slide 2-3</span>
+            <h2>
+                <span class="en">1. What is Layout & Required Info</span>
+                <span class="bn">১. লেআউট কী এবং প্রয়োজনীয় তথ্য</span>
+            </h2>
+        </div>
+
+        <div class="grid-2">
+            <div class="info-box">
+                <strong>
+                    <span class="en">Definition of Layout</span>
+                    <span class="bn">লেআউটের সংজ্ঞা</span>
+                </strong>
+                <p class="en">Planned arrangement of machines, tables, operators, raw materials, and finished goods in a specific factory space according to work sequence.</p>
+                <p class="bn">কারখানার নির্দিষ্ট জায়গায় কাজের ধাপ অনুযায়ী মেশিন, টেবিল, অপারেটর, কাঁচামাল ও তৈরি পণ্য পরিকল্পিতভাবে সাজানোই লেআউট।</p>
+            </div>
+            <div class="info-box">
+                <strong>
+                    <span class="en">Main Objectives</span>
+                    <span class="bn">লেআউটের মূল লক্ষ্য</span>
+                </strong>
+                <ul>
+                    <li><span class="en">Reduce distance, unnecessary movement, WIP, and waiting time.</span> <span class="bn">কম দূরত্বে কাজ করা, অপ্রয়োজনীয় চলাচল, WIP ও waiting time কমানো।</span></li>
+                    <li><span class="en">Smooth material flow from one operation to the next.</span> <span class="bn">এক অপারেশন থেকে পরের অপারেশনে সহজে ম্যাটেরিয়াল পাঠানো।</span></li>
+                    <li><span class="en">Increase productivity and ensure a safe, organized workplace.</span> <span class="bn">উৎপাদন বাড়ানো এবং নিরাপদ ও গোছানো কর্মপরিবেশ তৈরি করা।</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>
+            <span class="en">Required Data Before Making a Layout:</span>
+            <span class="bn">ভালো লেআউট তৈরির আগে প্রয়োজনীয় তথ্য:</span>
+        </h3>
+        <div class="grid-3">
+            <div class="info-box">
+                <strong><span class="en">Production Info</span> <span class="bn">উৎপাদন তথ্য</span></strong>
+                <p class="en">Daily target, working hours, style, approved process flow, operation breakdown & SMV.</p>
+                <p class="bn">দৈনিক টার্গেট, কাজের সময়, স্টাইল, প্রসেস ফ্লো, অপারেশন ব্রেকডাউন ও SMV।</p>
+            </div>
+            <div class="info-box">
+                <strong><span class="en">Machine Info</span> <span class="bn">মেশিন তথ্য</span></strong>
+                <p class="en">Machine list, types per operation, quantity, machine dimensions & position.</p>
+                <p class="bn">অপারেশন অনুযায়ী মেশিনের তালিকা, ধরন, সংখ্যা, মাপ ও অবস্থান।</p>
+            </div>
+            <div class="info-box">
+                <strong><span class="en">Space & Manpower</span> <span class="bn">জায়গা ও লোকবল</span></strong>
+                <p class="en">Workshop floor size, pillars/doors, electric/air points, operator & helper count, pilot sample.</p>
+                <p class="bn">ওয়ার্কশপের মাপ, কলাম/দরজা, বিদ্যুৎ/এয়ার পয়েন্ট, অপারেটর-হেল্পার সংখ্যা ও পাইলট স্যাম্পল।</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section-card" id="sec2">
+        <div class="section-header">
+            <span class="badge">Slide 4-8</span>
+            <h2>
+                <span class="en">2. Types of Machine Layouts</span>
+                <span class="bn">২. বিভিন্ন ধরনের মেশিন লেআউট</span>
+            </h2>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 28%;">Layout Type / লেআউটের ধরন</th>
+                        <th>Key Features & Usage / মূল বৈশিষ্ট্য ও ব্যবহার</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Center Table (Same Side Facing)</strong><br><span class="bn">সেন্টার টেবিল — একই দিকে মুখ</span></td>
+                        <td>
+                            <span class="en">Table placed between two rows of machines; operators face the same direction, taking and submitting work from the center table.</span>
+                            <span class="bn">দুই সারির মেশিনের মাঝে টেবিল থাকে; অপারেটররা একই দিকে মুখ করে কাজ করেন এবং মাঝের টেবিল থেকে কাজ নেন ও জমা দেন।</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Center Table (Opposite Facing)</strong><br><span class="bn">সেন্টার টেবিল — বিপরীত দিকে মুখ</span></td>
+                        <td>
+                            <span class="en">Machines arranged closely; operators sit with the center table on their left side to pick up work easily.</span>
+                            <span class="bn">মেশিনের বিন্যাস কাছাকাছি থাকে; অপারেটর টেবিল বাম পাশে রেখে বসেন এবং কাজ নেন।</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Straight Line (Without Center Table)</strong><br><span class="bn">সোজা লাইন — সেন্টার টেবিল ছাড়া</span></td>
+                        <td>
+                            <span class="en">Uses <b>Overhead Hangers</b> (parts on rails), <b>Trolleys</b>, or <b>Individual Disposal Baskets</b> instead of a center table. Saves space, but requires traffic/jam control.</span>
+                            <span class="bn">মাঝের টেবিলের বদলে <b>ওভারহেড হ্যাঙ্গার</b>, <b>ট্রলি</b> বা <b>আলাদা ডিসপোজাল ঝুড়ি</b> ব্যবহার হয়। এতে টেবিলের প্রয়োজন কমে, তবে জ্যাম ও নিরাপত্তা নিশ্চিত করতে হয়।</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Side-by-Side Layout</strong><br><span class="bn">সাইড-বাই-সাইড লেআউট</span></td>
+                        <td>
+                            <span class="en">Two rows of machines face each other; suitable for <b>Single-Piece Flow</b>.</span>
+                            <span class="bn">দুই সারির মেশিন মুখোমুখি থাকে; <b>এক পিস করে কাজ চলার (Single-piece flow)</b> ব্যবস্থায় ব্যবহৃত হয়।</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. U-Shape / Modular Layout</strong><br><span class="bn">ইউ-শেপ / মডুলার লেআউট</span></td>
+                        <td>
+                            <span class="en">Machines arranged in a 'U' or compact shape so one operator can run multiple machines easily and reduce material movement.</span>
+                            <span class="bn">মেশিন U বা উপযোগী আকারে সাজানো হয় যাতে অপারেটর প্রয়োজনে একাধিক মেশিন চালাতে পারেন এবং ম্যাটেরিয়াল চলাচল কমে।</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>6. UPS Layout (Unit Production System)</strong><br><span class="bn">ইউপিএস (UPS) লেআউট</span></td>
+                        <td>
+                            <span class="en">Machines placed straight, diagonally, or side-by-side based on space and work type, often using overhead hanger rails.</span>
+                            <span class="bn">জায়গা ও কাজের ধরন অনুযায়ী মেশিন সোজা লাইনে, কোণাকুণি বা পাশাপাশি বসানো হয়।</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section-card" id="sec3">
+        <div class="section-header">
+            <span class="badge">Slide 9-10</span>
+            <h2>
+                <span class="en">3. UPS Layout Pros/Cons & 8 Steps to Build a Layout</span>
+                <span class="bn">৩. UPS লেআউটের সুবিধা-সীমাবদ্ধতা ও লেআউট তৈরির ৮টি ধাপ</span>
+            </h2>
+        </div>
+
+        <div class="grid-2">
+            <div class="info-box">
+                <strong><span class="en">UPS Layout Advantages</span> <span class="bn">UPS লেআউটের সুবিধা</span></strong>
+                <ul>
+                    <li><span class="en">Smooth flow & reduced material/operator movement.</span> <span class="bn">স্মুথ প্রোডাকশন ফ্লো এবং কম ম্যাটেরিয়াল/অপারেটর মুভমেন্ট।</span></li>
+                    <li><span class="en">Better floor space utilization & easy supervision.</span> <span class="bn">ফ্লোর স্পেসের সঠিক ব্যবহার ও সহজ সুপারভিশন।</span></li>
+                    <li><span class="en">Lower WIP, better line balancing & faster bottleneck detection.</span> <span class="bn">কম WIP, ভালো লাইন ব্যালেন্সিং ও দ্রুত বটলনেক শনাক্তকরণ।</span></li>
+                    <li><span class="en">Higher productivity & improved safety/ergonomics.</span> <span class="bn">বেশি উৎপাদন এবং উন্নত নিরাপত্তা ও কর্মপরিবেশ।</span></li>
+                </ul>
+            </div>
+            <div class="info-box" style="border-left-color: #f59e0b; background: #fffbeb;">
+                <strong style="color: #b45309;"><span class="en">UPS Limitations / Considerations</span> <span class="bn">সীমাবদ্ধতা ও সতর্কতা</span></strong>
+                <ul>
+                    <li><span class="en">Requires accurate process sequence & strict discipline.</span> <span class="bn">সঠিক প্রসেস সিকোয়েন্স ও নিয়ম মেনে চলা জরুরি।</span></li>
+                    <li><span class="en">Style changes require layout rearrangement (takes time).</span> <span class="bn">স্টাইল বদলালে লেআউট পরিবর্তন করতে হয় (সময়সাপেক্ষ)।</span></li>
+                    <li><span class="en">Poor balancing creates bottlenecks & idle time.</span> <span class="bn">ব্যালেন্সিং খারাপ হলে বটলনেক ও অলস সময় (Idle time) তৈরি হয়।</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>
+            <span class="en">8 Steps of Making a Layout:</span>
+            <span class="bn">লেআউট তৈরির ৮টি ধাপ:</span>
+        </h3>
+        <ol>
+            <li><span class="en">Collect style & approved process flow.</span> <span class="bn">স্টাইল ও প্রসেস ফ্লো সংগ্রহ করা।</span></li>
+            <li><span class="en">Determine SMV & machine type for each operation.</span> <span class="bn">প্রতিটি অপারেশনের SMV ও মেশিনের ধরন নির্ধারণ করা।</span></li>
+            <li><span class="en">Confirm daily target & effective working time.</span> <span class="bn">দৈনিক টার্গেট ও কার্যকর সময় নিশ্চিত করা।</span></li>
+            <li><span class="en">Calculate required machines & operators.</span> <span class="bn">প্রয়োজনীয় মেশিন ও অপারেটর হিসাব করা।</span></li>
+            <li><span class="en">Measure workshop & place machines on CAD/sketch.</span> <span class="bn">ওয়ার্কশপের মাপ নিয়ে CAD/স্কেচে মেশিন বসানো।</span></li>
+            <li><span class="en">Verify material flow, safety & maintenance access.</span> <span class="bn">ম্যাটেরিয়াল ফ্লো, সেফটি ও মেইনটেন্যান্সের জায়গা যাচাই করা।</span></li>
+            <li><span class="en">Mark positions on the floor & match with actual layout.</span> <span class="bn">ওয়ার্কশপে পজিশন মার্ক করে ড্রয়িংয়ের সাথে মেলানো।</span></li>
+            <li><span class="en">Conduct a trial run to identify bottlenecks & adjust.</span> <span class="bn">ট্রায়াল রান করে বটলনেক খুঁজে প্রয়োজনীয় পরিবর্তন করা।</span></li>
+        </ol>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section-card" id="sec4">
+        <div class="section-header">
+            <span class="badge">PPT 3 & 4</span>
+            <h2>
+                <span class="en">4. Workstation Combination Rules (6 Rules)</span>
+                <span class="bn">৪. ওয়ার্কস্টেশন কম্বিনেশনের ৬টি নিয়ম</span>
+            </h2>
+        </div>
+        <ol>
+            <li>
+                <strong>Machine Limit:</strong>
+                <span class="en">In principle, 1 operator can operate up to <b>2 machines</b> (except automatic/semi-auto equipment with long cycle times).</span>
+                <span class="bn">নীতিগতভাবে ১ জন অপারেটর সর্বোচ্চ <b>২টি মেশিন</b> চালাতে পারবেন (দীর্ঘ সময় নেওয়া অটো/সেমি-অটো মেশিন ছাড়া)।</span>
+            </li>
+            <li>
+                <strong>Process Limit:</strong>
+                <span class="en">Normally, 1 operator can complete <b>3–5 processes</b> (excluding minor tasks like thread cutting/burning without major movement).</span>
+                <span class="bn">স্বাভাবিক অবস্থায় ১ জন অপারেটর সর্বোচ্চ <b>৩–৫টি প্রক্রিয়া</b> করতে পারবেন (সুতা কাটা বা পোড়ানোর মতো ছোট কাজ বাদে)।</span>
+            </li>
+            <li>
+                <strong>Skill & Difficulty Matching:</strong>
+                <span class="en">Consider process difficulty and skill level. Do not assign high-skilled operators to unskilled work (e.g., High-post operator applying glue).</span>
+                <span class="bn">কাজের জটিলতা ও দক্ষতা বিবেচনা করতে হবে। উচ্চ দক্ষ অপারেটরকে অদক্ষ কাজে (যেমন: হাই-পোস্ট অপারেটরকে আঠা লাগাতে) দেওয়া যাবে না।</span>
+            </li>
+            <li>
+                <strong>Flow-Type & No Reverse Flow:</strong>
+                <span class="en">Follow sequential flow standards and avoid <b>reverse flow</b> to prevent excess transportation and WIP waste.</span>
+                <span class="bn">প্রবাহ-ভিত্তিক মান অনুসরণ করতে হবে এবং <b>বিপরীত প্রবাহ (Reverse flow)</b> এড়াতে হবে যাতে WIP না জমে।</span>
+            </li>
+            <li>
+                <strong>Employee Skill Matrix:</strong>
+                <span class="en">Use the operator skill matrix to group operations logically based on actual worker strengths in that specific line (e.g., Line A1 vs B1).</span>
+                <span class="bn">কর্মীদের প্রকৃত দক্ষতা অনুযায়ী কাজ সাজাতে <b>Employee Skill Matrix</b> ব্যবহার করতে হবে।</span>
+            </li>
+            <li>
+                <strong>Set Up Input Point:</strong>
+                <span class="en">Because bags assemble small parts sequentially, setting proper <b>input points</b> is critical to avoid reverse flow.</span>
+                <span class="bn">ব্যাগের ছোট ছোট পার্টস ক্রমানুসারে জোড়া লাগাতে হয় বলে বিপরীত প্রবাহ এড়াতে সঠিক <b>ইনপুট পয়েন্ট (Input point)</b> নির্ধারণ জরুরি।</span>
+            </li>
+        </ol>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section-card" id="sec5">
+        <div class="section-header">
+            <span class="badge">Math & Formulas</span>
+            <h2>
+                <span class="en">5. All IE Layout Formulas (With PPT Examples)</span>
+                <span class="bn">৫. পরীক্ষার জন্য সব গুরুত্বপূর্ণ সূত্র (উদাহরণসহ)</span>
+            </h2>
+        </div>
+
+        <!-- Takt Time -->
+        <div class="formula-card">
+            <div class="formula-title">1. Takt Time (ট্যাক্ট টাইম — কাস্টমার ডিমান্ড অনুযায়ী ১ পিস তৈরির সময়)</div>
+            <div class="formula-math">
+                (A) Customer Demand: Takt Time = Available Production Time (sec) ÷ Customer Demand (Target)<br>
+                (B) Layout Standard: Takt Time = (Bag Hour × 3600) ÷ Manpower
+            </div>
+            <div class="formula-ex">
+                <b>PPT Ex 1:</b> 8 hrs (28,800 sec) ÷ 300 pcs = <b>96 sec/pc</b>.<br>
+                <b>PPT Ex 2:</b> (2.56 Bag hr × 3600) ÷ 60 Manpower = <b>153.6 ≈ 154 sec</b>.
+            </div>
+        </div>
+
+        <!-- Workstation & Machine Req -->
+        <div class="formula-card">
+            <div class="formula-title">2. Workstation & Machine Requirement (প্রয়োজনীয় ওয়ার্কস্টেশন ও মেশিন সংখ্যা)</div>
+            <div class="formula-math">
+                (A) Workstations = Total Product Cycle Time (sec) ÷ Takt Time (sec)<br>
+                (B) Machine Req. = (Daily Target × Operation SMV) ÷ (Effective Minutes × Efficiency %)
+            </div>
+            <div class="formula-ex">
+                <b>PPT Ex 1:</b> Cycle time 135 min (8100 sec) ÷ Takt time 96 sec = <b>84.4 ≈ 85 workstations</b>.<br>
+                <b>PPT Ex 2:</b> (300 pcs × 0.80 SMV) ÷ (480 min × 80%) = 0.625 ≈ <b>1 machine</b> (Always round up fraction to next whole number).
+            </div>
+        </div>
+
+        <!-- Balancing Efficiency -->
+        <div class="formula-card">
+            <div class="formula-title">3. Line Balancing Efficiency (লাইন ব্যালেন্সিং এফিশিয়েন্সি)</div>
+            <div class="formula-math">
+                Balancing Efficiency (B/E %) = [ Total Cycle Time ÷ (Highest/Bottleneck Cycle Time × Total TM) ] × 100
+            </div>
+            <div class="formula-ex">
+                <b>PPT Ex:</b> Sum of 7 stations = 374.85 sec; Highest = 63 sec; TM = 7 → [374.85 ÷ (63 × 7)] × 100 = <b>85%</b>.
+            </div>
+        </div>
+
+        <!-- Line Efficiency -->
+        <div class="formula-card">
+            <div class="formula-title">4. Line Efficiency (লাইন এফিশিয়েন্সি)</div>
+            <div class="formula-math">
+                Line Efficiency (EFF %) = [ (Output × Bag Hour) ÷ (Manpower × General Hour + OT − Loss Time) ] × 100
+            </div>
+            <div class="formula-ex">
+                <b>PPT Ex:</b> Output 200 pcs, Bag hr 2.0, 60 TM worked 8h + 50 TM (9th hr) + 20 TM (10th hr) = 550 hrs → (400 ÷ 550) × 100 = <b>73%</b>.
+            </div>
+        </div>
+
+        <!-- Target, Capacity, Manpower -->
+        <div class="formula-card">
+            <div class="formula-title">5. Line Target, TM Capacity & Manpower Requirement</div>
+            <div class="formula-math">
+                • Target = (Manpower × Working Hour) ÷ Bag Hour<br>
+                • TM Capacity = 3600 ÷ TM Total Cycle Time (sec)<br>
+                • Manpower Req. (MR) = (Output × Bag Hour) ÷ Working Hour
+            </div>
+            <div class="formula-ex">
+                <b>PPT Ex:</b> Target = (60 × 10) ÷ 2.0 = <b>300 pcs</b> | Capacity = 3600 ÷ 223 sec = <b>16 pcs/hr</b> | MR = (300 × 2.0) ÷ 10 = <b>60 TM</b>.
+            </div>
+        </div>
+
+        <!-- Machine Utilization & MMR -->
+        <div class="formula-card">
+            <div class="formula-title">6. Machine Utilization & Man-Machine Ratio (MMR)</div>
+            <div class="formula-math">
+                • Utilization % (Time) = (Actual Running Time ÷ Available Time) × 100<br>
+                • M/C Capacity Utilization % = [ ((3600 ÷ Machine Time) × Working Hour) ÷ Daily Target ] × 100<br>
+                • MMR = Total Operator ÷ Total Machine &nbsp;OR&nbsp; MMR = (T + M) ÷ T &nbsp;[T = Manual time, M = Machine time]
+            </div>
+            <div class="formula-ex">
+                <b>PPT Ex:</b> Machine time 140 sec, 10 hrs, Target 300 → [((3600÷140)×10) ÷ 300]×100 = (257 ÷ 300)×100 = <b>86%</b>.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="section-card" id="sec6">
+        <div class="section-header">
+            <span class="badge">Slide 11-13 & PPT 2</span>
+            <h2>
+                <span class="en">6. Machine Inventory, Checklist & KPI</span>
+                <span class="bn">৬. মেশিন ইনভেন্টরি, চেকলিস্ট এবং KPI</span>
+            </h2>
+        </div>
+
+        <div class="info-box" style="margin-bottom: 14px;">
+            <strong><span class="en">Machine Inventory Management</span> <span class="bn">মেশিন ইনভেন্টরি ম্যানেজমেন্ট</span></strong>
+            <p class="en">Detailed tracking of every piece of equipment: what machines exist, usage frequency, purchase value, depreciation, and last user. Helps decide when to replace or schedule maintenance.</p>
+            <p class="bn">কারখানায় কোন মেশিন কয়টি আছে, কতবার ব্যবহৃত হয়েছে, কেনার মূল্য, অবচয় (Depreciation) এবং সর্বশেষ কে ব্যবহার করেছে তার বিস্তারিত হিসাব রাখা। এটি মেশিন রক্ষণাবেক্ষণ ও প্রতিস্থাপনের সিদ্ধান্ত নিতে সাহায্য করে।</p>
+        </div>
+
+        <div class="grid-2">
+            <div>
+                <h3><span class="en">Layout Verification Checklist</span> <span class="bn">লেআউট যাচাইয়ের চেকলিস্ট</span></h3>
+                <ul>
+                    <li><span class="en">Machine count & type match operation breakdown?</span> <span class="bn">মেশিনের সংখ্যা ও ধরন অপারেশন ব্রেকডাউনের সাথে মিলেছে কি?</span></li>
+                    <li><span class="en">Enough space for operator seating, working & servicing?</span> <span class="bn">অপারেটর বসা, কাজ করা ও সার্ভিসিংয়ের জায়গা আছে কি?</span></li>
+                    <li><span class="en">Smooth one-way flow from raw material to finished goods?</span> <span class="bn">কাঁচামাল থেকে ফিনিশড পণ্য পর্যন্ত ফ্লো একমুখী কি?</span></li>
+                    <li><span class="en">Trolley/hanger paths & emergency exits unobstructed?</span> <span class="bn">ট্রলি/হ্যাঙ্গার চলাচলের পথ ও জরুরি নির্গমন রাস্তা খোলা আছে কি?</span></li>
+                    <li><span class="en">Electric, air line, lighting, fire safety & WIP limits OK?</span> <span class="bn">বিদ্যুৎ, এয়ার লাইন, আলো, অগ্নিনির্বাপণ ও WIP নিয়ন্ত্রণে আছে কি?</span></li>
+                </ul>
+            </div>
+            <div>
+                <h3><span class="en">Layout Improvement Goals & KPIs</span> <span class="bn">লেআউট উন্নয়নের লক্ষ্য ও KPI</span></h3>
+                <ul>
+                    <li><b>Material Movement:</b> <span class="en">Reduce distance & time between operations.</span> <span class="bn">এক অপারেশন থেকে পরের অপারেশনে দূরত্ব ও সময় কমানো।</span></li>
+                    <li><b>Machine Utilization:</b> <span class="en">Reduce idle time & boost usage %.</span> <span class="bn">অপ্রয়োজনীয় idle time কমিয়ে মেশিনের ব্যবহার বাড়ানো।</span></li>
+                    <li><b>WIP & Lead Time:</b> <span class="en">Minimize waiting time & work buildup.</span> <span class="bn">মাঝখানে কাজ জমা ও অপেক্ষার সময় কমানো।</span></li>
+                    <li><b>Before vs After Data:</b> <span class="en">Compare transport distance, utilization %, output (pcs/hr), WIP, layout accuracy % & safety.</span> <span class="bn">উন্নতি প্রমাণে Before ও After ডেটা তুলনা করতে হবে।</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 7 -->
+    <div class="section-card" id="sec7">
+        <div class="section-header">
+            <span class="badge">PPT 3 & 4</span>
+            <h2>
+                <span class="en">7. Machine List & Short Codes (Leather Bag)</span>
+                <span class="bn">৭. মেশিনের তালিকা ও সংক্ষিপ্ত কোড</span>
+            </h2>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Machine Name (English / বাংলা)</th>
+                        <th>Code</th>
+                        <th>Machine Name (English / বাংলা)</th>
+                        <th>Code</th>
+                        <th>Machine Name (English / বাংলা)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="mc-tag">TB</span></td><td>Working Table (ওয়ার্কিং টেবিল)</td>
+                        <td><span class="mc-tag">TK</span></td><td>Tuck Machine (ট্যাক মেশিন)</td>
+                        <td><span class="mc-tag">OV</span></td><td>Oven (ওভেন)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="mc-tag">AD</span></td><td>Auto DY (অটো ডি ওয়াই)</td>
+                        <td><span class="mc-tag">E-PN</span></td><td>Electric Punch (ইলেকট্রিক পাঞ্চ)</td>
+                        <td><span class="mc-tag">HR</span></td><td>Hanger Rack (হ্যাঙ্গার র‍্যাক)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="mc-tag">CN</span></td><td>CNC (সি এন সি)</td>
+                        <td><span class="mc-tag">PN1-5</span></td><td>Punch M/C (jb-160, 125, 04, 42, 80)</td>
+                        <td><span class="mc-tag">SQR</span></td><td>Square Rack (স্কয়ার র‍্যাক)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="mc-tag">HP</span></td><td>High Post (হাই পোস্ট মেশিন)</td>
+                        <td><span class="mc-tag">MG</span></td><td>Magnet Punch (ম্যাগনেট পাঞ্চ)</td>
+                        <td><span class="mc-tag">HTR</span></td><td>Heat Rack (হিট র‍্যাক)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="mc-tag">DY</span></td><td>DY Machine (ডি ওয়াই)</td>
+                        <td><span class="mc-tag">PNA</span></td><td>jb-125a (জে বি-১২৫এ)</td>
+                        <td><span class="mc-tag">RR</span></td><td>Rotary Rack (রোটারি র‍্যাক)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="mc-tag">CB1-3</span></td><td>CB-1341, CB-244, CB-335</td>
+                        <td><span class="mc-tag">HPr</span></td><td>Handle Press (হ্যান্ডেল চাপ)</td>
+                        <td><span class="mc-tag">SKV</span></td><td>Skiving M/C (স্কাইভিং মেশিন)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="mc-tag">DDN1</span></td><td>DY Double Needle (টু নিডেল)</td>
+                        <td><span class="mc-tag">F</span></td><td>Folding M/C (ফোল্ডিং মেশিন)</td>
+                        <td><span class="mc-tag">CT</span></td><td>Cutting M/C (কাটিং মেশিন)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="mc-tag">HPDN</span></td><td>High Post Double Needle</td>
+                        <td><span class="mc-tag">SL</span></td><td>Seal Super / Yellow Glue M/C</td>
+                        <td><span class="mc-tag">Bf</span></td><td>Buffing M/C (বাফিং মেশিন)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="mc-tag">HP-360</span></td><td>High Post-360</td>
+                        <td><span class="mc-tag">HM1/2</span></td><td>Hammer Machine (হ্যামার মেশিন)</td>
+                        <td><span class="mc-tag">HS</span></td><td>Hand Spray Glue (হ্যান্ড স্প্রে গুলু)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="mc-tag">AGL</span></td><td>Auto Glue (এ জি এল)</td>
+                        <td></td><td></td>
+                        <td></td><td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SECTION 8 -->
+    <div class="section-card" id="sec8">
+        <div class="section-header">
+            <span class="badge">Final Slide</span>
+            <h2>
+                <span class="en">8. IE Core Responsibilities (TMIS, Layout, Yamazumi, Data)</span>
+                <span class="bn">৮. আইই (IE) বিভাগের প্রধান কাজসমূহ</span>
+            </h2>
+        </div>
+
+        <div class="grid-2">
+            <div class="info-box">
+                <strong>1. TMIS / GST</strong>
+                <ul>
+                    <li>Video & picture standard, working procedure & process sequence.</li>
+                    <li>Identify wasted motion, frequency check & motion analysis.</li>
+                    <li>Understand paper pattern, check style & create new style in TMIS.</li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <strong>2. IE Layout</strong>
+                <ul>
+                    <li>Know Takt Time, Bag Hour, manpower allocation & machine utilization.</li>
+                    <li>Make copy/old style layout & new style layout using paper pattern.</li>
+                    <li>Manage process sequence, material flow, transport & find bottlenecks.</li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <strong>3. Yamazumi & Line Balance</strong>
+                <ul>
+                    <li>Compare Cycle Time with Takt Time & process names.</li>
+                    <li>Conduct Time Study, Motion Study & Method Study.</li>
+                    <li>Yamazumi balance, find & solve bottlenecks, update in Automation.</li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <strong>4. Data Management</strong>
+                <ul>
+                    <li>PMO-wise daily output update in Google Sheet & Power BI check.</li>
+                    <li>W/S allowance & WIP calculation; central area input hour segregation.</li>
+                    <li>Provide full BH & section-wise ERP & TMIS Bag Hour.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function setLang(mode, btn) {
+        document.body.className = 'mode-' + mode;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
