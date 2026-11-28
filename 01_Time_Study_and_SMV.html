@@ -197,7 +197,8 @@
     <a href="#s1">1. Basics & Elements</a>
     <a href="#s2">2. Rating & Allowances</a>
     <a href="#s3">3. SMV & Bag Hour Formulas</a>
-    <a href="#s4">4. Time Study Steps</a>
+    <a href="#s4">4. Takt Time</a>
+    <a href="#s5">5. Time Study Steps</a>
 </nav>
 <div class="container">
     <div class="section-card" id="s1">
@@ -252,8 +253,68 @@
         </div>
     </div>
 
+
     <div class="section-card" id="s4">
-        <div class="section-header"><span class="badge">SOP</span><h2><span class="en">4. 6 Steps of Conducting Time Study</span><span class="bn">৪. টাইম স্টাডি করার ৬টি ধাপ</span></h2></div>
+        <div class="section-header">
+            <span class="badge">Topic 4</span>
+            <h2><span class="en">4. Takt Time — Easy Understanding</span><span class="bn">৪. ট্যাক্ট টাইম — সহজভাবে বুঝি</span></h2>
+        </div>
+
+        <div class="info-box">
+            <strong><span class="en">What is Takt Time?</span><span class="bn">Takt Time কী?</span></strong>
+            <p class="en">Takt Time is the available production time divided by customer demand. It tells us the required production pace to meet customer demand.</p>
+            <p class="bn">নির্দিষ্ট সময়ে Customer-এর চাহিদা পূরণ করতে প্রতি পিস কত সময় পরপর তৈরি করতে হবে, সেই সময়কে Takt Time বলে।</p>
+        </div>
+
+        <div class="formula-card" style="margin-top:14px;">
+            <div class="formula-title"><span class="en">Main Formula</span><span class="bn">মূল সূত্র</span></div>
+            <div class="formula-math">Takt Time (sec/pc) = Net Available Production Time (sec) ÷ Customer Demand (pcs)</div>
+            <div class="formula-ex">
+                <span class="en">Net available time means shift time after deducting planned breaks and other excluded time.</span>
+                <span class="bn">Net Available Time বলতে শিফটের সময় থেকে নির্ধারিত বিরতি ও বাদ দেওয়া সময় বাদ দেওয়ার পর অবশিষ্ট উৎপাদন সময় বোঝায়।</span>
+            </div>
+        </div>
+
+        <div class="formula-card">
+            <div class="formula-title"><span class="en">Easy Example</span><span class="bn">সহজ উদাহরণ</span></div>
+            <p><b>Available Production Time:</b> 8 hours = 8 × 60 × 60 = 28,800 seconds</p>
+            <p><b>Customer Demand:</b> 300 pcs</p>
+            <div class="formula-math">28,800 ÷ 300 = 96 sec/pc</div>
+            <div class="formula-ex">
+                <b>Answer: 96 seconds per piece.</b><br>
+                <span class="en">The line must produce one piece every 96 seconds on average to meet the demand.</span>
+                <span class="bn">Customer-এর ৩০০ পিস চাহিদা পূরণ করতে গড়ে প্রতি ৯৬ সেকেন্ডে ১ পিস তৈরি করতে হবে।</span>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="info-box">
+                <strong><span class="en">Cycle Time vs Takt Time</span><span class="bn">Cycle Time বনাম Takt Time</span></strong>
+                <p><b>Cycle Time:</b> <span class="en">Actual time taken to complete a process or piece.</span><span class="bn">একটি কাজ বা পিস তৈরি করতে প্রকৃত যত সময় লাগে।</span></p>
+                <p><b>Takt Time:</b> <span class="en">Required production pace based on customer demand.</span><span class="bn">Customer-এর চাহিদা অনুযায়ী প্রয়োজনীয় উৎপাদনের গতি।</span></p>
+            </div>
+            <div class="info-box">
+                <strong><span class="en">Why is it important?</span><span class="bn">কেন গুরুত্বপূর্ণ?</span></strong>
+                <ul>
+                    <li><span class="en">Set production pace and target.</span><span class="bn">উৎপাদনের গতি ও টার্গেট নির্ধারণ।</span></li>
+                    <li><span class="en">Support line balancing.</span><span class="bn">লাইন ব্যালেন্সিং করতে সাহায্য করে।</span></li>
+                    <li><span class="en">Identify bottlenecks.</span><span class="bn">বটলনেক শনাক্ত করতে সাহায্য করে।</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="formula-card">
+            <div class="formula-title"><span class="en">Bag Hour (BH) Layout Reference</span><span class="bn">Bag Hour (BH) দিয়ে Layout হিসাব</span></div>
+            <div class="formula-math">Takt Time = (Bag Hour × 3600) ÷ Manpower</div>
+            <div class="formula-ex">
+                <span class="en">This is the BH-based layout formula used in Module 07. Keep it separate from the customer-demand formula above.</span>
+                <span class="bn">এটি Module 07-এ ব্যবহৃত BH-ভিত্তিক Layout সূত্র। Customer Demand-এর মূল সূত্রের সঙ্গে এটি গুলিয়ে ফেলবে না।</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card" id="s4">
+        <div class="section-header"><span class="badge">SOP</span><h2><span class="en">5. 6 Steps of Conducting Time Study</span><span class="bn">৫. টাইম স্টাডি করার ৬টি ধাপ</span></h2></div>
         <ol>
             <li><span class="en">Check machine condition, needle, thread & paper pattern first.</span><span class="bn">প্রথমে মেশিনের অবস্থা, সুই, সুতা ও পেপার প্যাটার্ন চেক করা।</span></li>
             <li><span class="en">Break the operation into clear elements (Pick up → Sew/Glue → Dispose).</span><span class="bn">কাজটিকে ছোট ধাপে ভাগ করা (নেওয়া → সেলাই/গ্লু → রাখা)।</span></li>
